@@ -1,0 +1,3187 @@
+@import './clinical-admin-chrome.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+[x-cloak] {
+    display: none !important;
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-page-enter {
+  animation: pageFadeIn 0.25s ease-out both;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+@keyframes slideRightIn {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0px);
+  }
+}
+
+@keyframes testimonialIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+  }
+}
+
+.animate-fade-slide {
+  animation: fadeSlideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-testimonial {
+  animation: testimonialIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-element {
+  animation: fadeSlideIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-delay-100 { animation-delay: 0.05s; }
+.animate-delay-200 { animation-delay: 0.1s; }
+.animate-delay-300 { animation-delay: 0.15s; }
+.animate-delay-400 { animation-delay: 0.2s; }
+.animate-delay-500 { animation-delay: 0.25s; }
+.animate-delay-600 { animation-delay: 0.3s; }
+
+@keyframes shake {
+  0%, 100% { transform: rotate(0deg) translate(0, 0); }
+  20% { transform: rotate(-5deg) translate(-2px, 1px); }
+  40% { transform: rotate(4deg) translate(2px, -1px); }
+  60% { transform: rotate(-3deg) translate(-1px, 2px); }
+  80% { transform: rotate(3deg) translate(1px, -1px); }
+}
+
+.group:hover .group-hover\:animate-shake {
+  animation: shake 0.85s ease-in-out infinite;
+}
+
+.animate-shake {
+  animation: shake 0.85s ease-in-out infinite;
+}
+
+.ansafe-surface {
+  @apply transition-[box-shadow,transform,border-color] duration-300 ease-out;
+}
+
+.ansafe-surface:hover {
+  @apply shadow-md -translate-y-0.5;
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .ansafe-glass-card {
+    background: rgba(255, 255, 255, 0.95);
+  }
+}
+
+.ansafe-glass-card {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 224, 178, 0.5);
+  box-shadow: 0 8px 32px 0 rgba(255, 152, 0, 0.08);
+  border-radius: 1rem;
+}
+
+.ansafe-glossy-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.ansafe-glossy-shine::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.45) 0%,
+    rgba(255, 255, 255, 0) 45%,
+    rgba(255, 243, 224, 0.15) 100%
+  );
+  border-radius: inherit;
+}
+
+.ansafe-glossy-btn-primary {
+  background: linear-gradient(135deg, #ff9800 0%, #e65100 100%);
+  box-shadow: 0 4px 14px 0 rgba(255, 152, 0, 0.39);
+  color: white;
+  transition: all 0.2s ease-in-out;
+}
+
+.ansafe-glossy-btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px 0 rgba(255, 152, 0, 0.5);
+}
+
+.ansafe-glossy-btn-secondary {
+  background: linear-gradient(135deg, #e3f2fd 0%, #90caf9 100%);
+  box-shadow: 0 4px 12px 0 rgba(21, 101, 192, 0.2);
+  color: #1565c0;
+  transition: all 0.2s ease-in-out;
+}
+
+.ansafe-glossy-btn-secondary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px 0 rgba(21, 101, 192, 0.28);
+}
+
+.ansafe-glossy-btn-outline {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 243, 224, 0.6) 100%);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 152, 0, 0.25);
+  box-shadow: 0 4px 12px 0 rgba(255, 152, 0, 0.08);
+  color: #e65100;
+  transition: all 0.2s ease-in-out;
+}
+
+.ansafe-glossy-btn-outline:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 152, 0, 0.4);
+  box-shadow: 0 6px 16px 0 rgba(255, 152, 0, 0.12);
+}
+
+.ansafe-sidebar {
+  background: linear-gradient(180deg, #ff9800 0%, #f57c00 100%);
+  position: relative;
+}
+
+.ansafe-sidebar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  backdrop-filter: blur(10px);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 40%);
+  border-radius: inherit;
+}
+
+.ansafe-nav-active {
+  background: rgba(255, 255, 255, 0.92);
+  color: #e65100 !important;
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.8),
+    0 4px 12px rgba(255, 152, 0, 0.25);
+}
+
+.ansafe-nav-active svg {
+  color: #e65100 !important;
+}
+
+.ansafe-nav-active span {
+  color: #e65100 !important;
+  font-weight: 600;
+}
+
+.ansafe-table-head {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(8px);
+}
+
+.ansafe-filter-input {
+  @apply rounded-xl border text-sm bg-white/75 backdrop-blur-md;
+  border-color: rgba(255, 152, 0, 0.22);
+}
+
+.ansafe-filter-input:focus {
+  @apply ring-2 ring-ansafe-brand/40 border-ansafe-brand outline-none;
+}
+
+.ansafe-stat-icon-glass {
+  @apply flex h-14 w-14 items-center justify-center rounded-2xl border border-white/60 bg-white/45 shadow-sm backdrop-blur-md;
+}
+
+.ansafe-stat-icon-badge {
+  @apply flex h-12 w-12 items-center justify-center rounded-full border border-white/60 bg-white/45 shadow-sm backdrop-blur-md;
+}
+
+@keyframes ansafeSkeletonShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.ansafe-skeleton-block {
+  @apply h-4 rounded-md;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 224, 178, 0.35) 0%,
+    rgba(255, 255, 255, 0.85) 50%,
+    rgba(255, 224, 178, 0.35) 100%
+  );
+  background-size: 200% 100%;
+  animation: ansafeSkeletonShimmer 1.2s ease-in-out infinite;
+}
+
+.ansafe-table-skeleton-row td {
+  @apply py-3;
+}
+
+/* ANSafe admin — clinical workstation (portal pasien tidak memakai .ansafe-admin) */
+.ansafe-admin .ansafe-surface:hover {
+  @apply shadow-sm translate-y-0;
+}
+
+.ansafe-admin .ansafe-glass-card {
+  background: #ffffff;
+  backdrop-filter: none;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+}
+
+.ansafe-admin .fm-content-admin .ansafe-glass-card {
+  border-color: #cbd5e1;
+  box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.08);
+}
+
+.ansafe-admin .fm-content-admin .text-rs-text-secondary {
+  @apply text-slate-600;
+}
+
+.ansafe-admin .ansafe-glossy-shine::before {
+  display: none;
+}
+
+.ansafe-admin .ansafe-table-head {
+  background: #f8fafc;
+  backdrop-filter: none;
+}
+
+.ansafe-admin .ansafe-filter-input {
+  @apply bg-white border-slate-200;
+}
+
+.ansafe-admin .ansafe-dynamic-table {
+  @apply table-fixed w-full text-sm;
+}
+
+.ansafe-admin .ansafe-dynamic-table th,
+.ansafe-admin .ansafe-dynamic-table td {
+  @apply truncate max-w-0;
+}
+
+.ansafe-admin .ansafe-dynamic-table th.ansafe-table-th {
+  @apply px-3 py-2.5 text-left align-middle;
+}
+
+.ansafe-admin .ansafe-dynamic-table td.ansafe-table-td {
+  @apply px-3 py-2.5 text-left align-middle;
+}
+
+.ansafe-admin .ansafe-dynamic-table th.ansafe-table-cell-fit,
+.ansafe-admin .ansafe-dynamic-table td.ansafe-table-cell-fit {
+  max-width: none;
+  overflow: visible;
+  white-space: nowrap;
+}
+
+.ansafe-admin .ansafe-dynamic-table th.ansafe-table-cell-wrap,
+.ansafe-admin .ansafe-dynamic-table td.ansafe-table-cell-wrap {
+  max-width: none;
+  overflow: visible;
+  white-space: normal;
+  vertical-align: top;
+}
+
+.ansafe-admin .ansafe-dynamic-table col.ansafe-col-no {
+  width: 3rem;
+}
+
+.ansafe-admin .ansafe-dynamic-table col.ansafe-col-name {
+  width: 12%;
+}
+
+.ansafe-admin .ansafe-dynamic-table col.ansafe-col-rm {
+  width: 5rem;
+}
+
+.ansafe-admin .ansafe-dynamic-table col.ansafe-col-age {
+  width: 3.75rem;
+}
+
+.ansafe-admin .ansafe-dynamic-table col.ansafe-col-room-bed {
+  width: 7.5rem;
+}
+
+.ansafe-admin .ansafe-dynamic-table col.ansafe-col-diagnosis {
+  width: 10%;
+}
+
+.ansafe-admin .ansafe-dynamic-table col.ansafe-col-risk {
+  width: 6rem;
+}
+
+.ansafe-admin .ansafe-dynamic-table col.ansafe-col-last-assessment {
+  width: 7.5rem;
+}
+
+.ansafe-admin .ansafe-dynamic-table col.ansafe-col-action {
+  width: 6.25rem;
+}
+
+.ansafe-admin .ansafe-dynamic-table col.ansafe-col-date {
+  width: 8rem;
+}
+
+.ansafe-admin .ansafe-dynamic-table col.ansafe-col-text {
+  width: 14%;
+}
+
+.ansafe-admin .ansafe-dynamic-table col.ansafe-col-media {
+  width: 6rem;
+}
+
+.ansafe-admin .ansafe-dynamic-table col.ansafe-col-status {
+  width: 7rem;
+}
+
+.ansafe-admin .ansafe-dynamic-table th.ansafe-table-col-compact,
+.ansafe-admin .ansafe-dynamic-table td.ansafe-table-col-compact {
+  @apply px-2;
+}
+
+.ansafe-admin .ansafe-dynamic-table tbody tr {
+  @apply border-b border-slate-200;
+}
+
+.ansafe-admin .ansafe-dynamic-table tbody tr:last-child {
+  @apply border-b-0;
+}
+
+.ansafe-admin .ansafe-skeleton-block {
+  background: linear-gradient(
+    90deg,
+    rgba(226, 232, 240, 0.6) 0%,
+    rgba(248, 250, 252, 0.95) 50%,
+    rgba(226, 232, 240, 0.6) 100%
+  );
+}
+
+.ansafe-admin .ansafe-btn-primary {
+  @apply bg-ansafe-brand text-white shadow-sm transition-colors duration-200;
+}
+
+.ansafe-admin .ansafe-btn-primary:hover {
+  @apply bg-ansafe-brand-mid;
+  transform: none;
+  box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+}
+
+.ansafe-admin .ansafe-btn-secondary {
+  @apply bg-sky-50 text-sky-800 border border-sky-200 shadow-sm transition-colors duration-200;
+}
+
+.ansafe-admin .ansafe-btn-secondary:hover {
+  @apply bg-sky-100;
+  transform: none;
+}
+
+.ansafe-admin .ansafe-btn-outline {
+  @apply bg-white text-slate-700 border border-slate-300 shadow-sm transition-colors duration-200;
+}
+
+.ansafe-admin .ansafe-btn-outline:hover {
+  @apply bg-slate-50 border-slate-400;
+  transform: none;
+  box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+}
+
+.ansafe-admin .ansafe-stat-card-neutral {
+  @apply bg-white text-slate-800 border border-slate-200;
+}
+
+/* ANGSMART admin — clinical workstation (mirror ANSafe admin) */
+.angsmart-admin .angsmart-surface:hover {
+  @apply shadow-sm translate-y-0;
+}
+
+.angsmart-admin .angsmart-glass-card {
+  background: #ffffff;
+  backdrop-filter: none;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+}
+
+.angsmart-admin .angsmart-glossy-shine::before {
+  display: none;
+}
+
+.angsmart-admin .angsmart-table-head {
+  background: #f8fafc;
+  backdrop-filter: none;
+}
+
+.angsmart-admin .angsmart-filter-input {
+  @apply bg-white border-slate-200;
+}
+
+.angsmart-admin input[type='search']::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.angsmart-admin .angsmart-dynamic-table {
+  @apply table-fixed w-full text-sm;
+}
+
+.angsmart-admin .angsmart-dynamic-table th,
+.angsmart-admin .angsmart-dynamic-table td {
+  @apply truncate max-w-0;
+}
+
+.angsmart-admin .angsmart-dynamic-table th.angsmart-table-th {
+  @apply px-3 py-2.5 text-left align-middle;
+}
+
+.angsmart-admin .angsmart-dynamic-table td.angsmart-table-td {
+  @apply px-3 py-2.5 text-left align-middle;
+}
+
+.angsmart-admin .angsmart-dynamic-table th.angsmart-table-cell-fit,
+.angsmart-admin .angsmart-dynamic-table td.angsmart-table-cell-fit {
+  max-width: none;
+  overflow: visible;
+  white-space: nowrap;
+}
+
+.angsmart-admin .angsmart-dynamic-table th.angsmart-table-cell-wrap,
+.angsmart-admin .angsmart-dynamic-table td.angsmart-table-cell-wrap {
+  max-width: none;
+  overflow: visible;
+  white-space: normal;
+  vertical-align: top;
+}
+
+.angsmart-admin .angsmart-dynamic-table col.angsmart-col-no {
+  width: 3rem;
+}
+
+.angsmart-admin .angsmart-dynamic-table col.angsmart-col-name {
+  width: 12%;
+}
+
+.angsmart-admin .angsmart-dynamic-table col.angsmart-col-rm {
+  width: 5rem;
+}
+
+.angsmart-admin .angsmart-dynamic-table col.angsmart-col-room-bed {
+  width: 7.5rem;
+}
+
+.angsmart-admin .angsmart-dynamic-table col.angsmart-col-age {
+  width: 3.75rem;
+}
+
+.angsmart-admin .angsmart-dynamic-table col.angsmart-col-diagnosis {
+  width: 10%;
+}
+
+.angsmart-admin .angsmart-dynamic-table col.angsmart-col-care-phase {
+  width: 6.5rem;
+}
+
+.angsmart-admin .angsmart-dynamic-table col.angsmart-col-care-status {
+  width: 7rem;
+}
+
+.angsmart-admin .angsmart-dynamic-table col.angsmart-col-fall-risk {
+  width: 6rem;
+}
+
+.angsmart-admin .angsmart-dynamic-table col.angsmart-col-action {
+  width: 6.25rem;
+}
+
+.angsmart-admin .angsmart-dynamic-table th.angsmart-table-col-compact,
+.angsmart-admin .angsmart-dynamic-table td.angsmart-table-col-compact {
+  @apply px-2;
+}
+
+.angsmart-admin .angsmart-dynamic-table tbody tr {
+  @apply border-b border-slate-200;
+}
+
+.angsmart-admin .angsmart-dynamic-table tbody tr:last-child {
+  @apply border-b-0;
+}
+
+.angsmart-admin .angsmart-table-action-btn,
+.angsmart-admin .angsmart-dynamic-table .angsmart-table-action-btn {
+  @apply inline-flex min-h-[2.25rem] min-w-[2.25rem] items-center justify-center rounded-lg border border-slate-300 bg-white p-2 text-slate-700 shadow-sm transition-colors;
+}
+
+.angsmart-admin .angsmart-table-action-btn:hover,
+.angsmart-admin .angsmart-dynamic-table .angsmart-table-action-btn:hover {
+  @apply border-slate-400 bg-slate-50 text-angsmart-brand;
+}
+
+.angsmart-admin .angsmart-table-action-btn--danger:hover,
+.angsmart-admin .angsmart-dynamic-table .angsmart-table-action-btn--danger:hover {
+  @apply border-rs-emergency/40 bg-red-50 text-rs-emergency;
+}
+
+.angsmart-admin .angsmart-table-action-btn svg,
+.angsmart-admin .angsmart-dynamic-table .angsmart-table-action-btn svg {
+  @apply h-5 w-5;
+}
+
+.angsmart-admin .angsmart-skeleton-block {
+  background: linear-gradient(
+    90deg,
+    rgba(226, 232, 240, 0.6) 0%,
+    rgba(248, 250, 252, 0.95) 50%,
+    rgba(226, 232, 240, 0.6) 100%
+  );
+}
+
+.angsmart-admin .angsmart-btn-primary {
+  @apply bg-angsmart-brand text-white shadow-sm transition-colors duration-200;
+}
+
+.angsmart-admin .angsmart-btn-primary:hover {
+  @apply bg-angsmart-brand-dark;
+  transform: none;
+  box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+}
+
+.angsmart-admin .angsmart-btn-secondary {
+  @apply bg-sky-50 text-sky-800 border border-sky-200 shadow-sm transition-colors duration-200;
+}
+
+.angsmart-admin .angsmart-btn-secondary:hover {
+  @apply bg-sky-100;
+  transform: none;
+}
+
+.angsmart-admin .angsmart-btn-outline {
+  @apply bg-white text-slate-700 border border-slate-300 shadow-sm transition-colors duration-200;
+}
+
+.angsmart-admin .angsmart-btn-outline:hover {
+  @apply bg-slate-50 border-slate-400;
+  transform: none;
+  box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+}
+
+.angsmart-admin .angsmart-stat-card-neutral {
+  @apply bg-white text-slate-800 border border-slate-200;
+}
+
+/* MDP admin — clinical workstation (mirror ANSafe admin) */
+.mdp-admin .mdp-surface:hover {
+  @apply shadow-sm translate-y-0;
+}
+
+.mdp-admin .mdp-glass-card {
+  background: #ffffff;
+  backdrop-filter: none;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+}
+
+.mdp-admin .mdp-glossy-shine::before {
+  display: none;
+}
+
+/* Sidebar/header chrome: resources/css/clinical-admin-chrome.css */
+
+.mdp-admin.mdp-nurse-admin .mdp-btn-primary {
+  @apply bg-nurse-brand text-white shadow-sm transition-colors duration-200;
+}
+
+.mdp-admin.mdp-nurse-admin .mdp-btn-primary:hover {
+  @apply bg-nurse-brand-dark;
+}
+
+.mdp-admin.mdp-nurse-admin .mdp-modal-callout {
+  @apply rounded-xl border border-nurse-brand/30 bg-slate-100/90 px-4 py-3 text-sm leading-relaxed text-nurse-brand-dark;
+}
+
+.mdp-admin.mdp-nurse-admin .mdp-dynamic-table .mdp-table-action-btn:hover {
+  @apply border-slate-400 bg-slate-50 text-nurse-brand;
+}
+
+.mdp-admin.mdp-nurse-admin .mdp-filter-input:focus {
+  @apply ring-2 ring-nurse-brand/40 border-nurse-brand outline-none;
+}
+
+.mdp-admin.mdp-nurse-admin [class*='bg-mdp-brand'] {
+  background-color: #52525b;
+}
+
+.mdp-admin.mdp-nurse-admin [class*='border-mdp-brand'] {
+  border-color: #52525b;
+  color: #52525b;
+}
+
+.mdp-admin.mdp-nurse-admin [class*='hover:bg-purple-50']:hover {
+  background-color: #f4f4f5;
+}
+
+.mdp-admin .mdp-table-head {
+  background: #f8fafc;
+  backdrop-filter: none;
+}
+
+.mdp-admin .mdp-filter-input {
+  @apply bg-white border-slate-200;
+}
+
+.mdp-admin .mdp-dynamic-table {
+  @apply table-fixed w-full text-sm;
+}
+
+.mdp-admin .mdp-dynamic-table th,
+.mdp-admin .mdp-dynamic-table td {
+  @apply truncate max-w-0;
+}
+
+.mdp-admin .mdp-dynamic-table th.mdp-table-th {
+  @apply px-3 py-2.5 text-left align-middle;
+}
+
+.mdp-admin .mdp-dynamic-table td.mdp-table-td {
+  @apply px-3 py-2.5 text-left align-middle;
+}
+
+.mdp-admin .mdp-dynamic-table th.mdp-table-cell-fit,
+.mdp-admin .mdp-dynamic-table td.mdp-table-cell-fit {
+  max-width: none;
+  overflow: visible;
+  white-space: nowrap;
+}
+
+.mdp-admin .mdp-dynamic-table th.mdp-table-cell-wrap,
+.mdp-admin .mdp-dynamic-table td.mdp-table-cell-wrap {
+  max-width: none;
+  overflow: visible;
+  white-space: normal;
+  vertical-align: top;
+}
+
+.mdp-admin .mdp-dynamic-table col.mdp-col-no {
+  width: 3rem;
+}
+
+.mdp-admin .mdp-dynamic-table col.mdp-col-rm {
+  width: 5rem;
+}
+
+.mdp-admin .mdp-dynamic-table col.mdp-col-age {
+  width: 3.75rem;
+}
+
+.mdp-admin .mdp-dynamic-table col.mdp-col-name {
+  width: 12%;
+}
+
+.mdp-admin .mdp-dynamic-table col.mdp-col-room-bed {
+  width: 7.5rem;
+}
+
+.mdp-admin .mdp-dynamic-table col.mdp-col-diagnosis {
+  width: 10%;
+}
+
+.mdp-admin .mdp-dynamic-table col.mdp-col-procedure {
+  width: 10%;
+}
+
+.mdp-admin .mdp-dynamic-table col.mdp-col-procedure-history {
+  width: 10%;
+}
+
+.mdp-admin .mdp-dynamic-table col.mdp-col-care-status {
+  width: 5.25rem;
+}
+
+.mdp-admin .mdp-dynamic-table col.mdp-col-episode-status {
+  width: 6rem;
+}
+
+.mdp-admin .mdp-dynamic-table col.mdp-col-action {
+  width: 6.25rem;
+}
+
+.mdp-admin .mdp-dynamic-table col.mdp-col-period {
+  width: 5.75rem;
+}
+
+.mdp-admin .mdp-dynamic-table th.mdp-table-period {
+  max-width: none;
+  overflow: visible;
+  white-space: normal;
+  text-align: left;
+}
+
+.mdp-admin .mdp-dynamic-table td.mdp-table-period {
+  max-width: none;
+  overflow: visible;
+  white-space: normal;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.mdp-admin .mdp-dynamic-table col.mdp-col-status-modul {
+  width: 12%;
+}
+
+.mdp-admin .mdp-dynamic-table col.mdp-col-action-history {
+  width: 5.5rem;
+}
+
+@media (max-width: 767px) {
+  .mdp-admin .mdp-dynamic-table .mdp-care-phase-badge {
+    @apply text-[10px] leading-tight px-1 py-0;
+  }
+}
+
+.mdp-admin .mdp-dynamic-table .mdp-table-action-btn {
+  @apply inline-flex min-h-[2.25rem] min-w-[2.25rem] items-center justify-center rounded-lg border border-slate-300 bg-white p-2 text-slate-700 shadow-sm transition-colors;
+}
+
+.mdp-admin .mdp-dynamic-table .mdp-table-action-btn:hover {
+  @apply border-slate-400 bg-slate-50 text-mdp-brand;
+}
+
+.mdp-admin .mdp-dynamic-table .mdp-table-action-btn svg {
+  @apply h-5 w-5;
+}
+
+.mdp-admin .mdp-dynamic-table .mdp-table-action-btn--accent {
+  @apply border-rs-accent/60 bg-rs-success/5 text-rs-accent-dark;
+}
+
+.mdp-admin .mdp-dynamic-table .mdp-table-action-btn--accent:hover {
+  @apply border-rs-accent/60 bg-rs-success/15 text-rs-accent-dark;
+}
+
+.mdp-admin .mdp-dynamic-table th.mdp-table-col-compact,
+.mdp-admin .mdp-dynamic-table td.mdp-table-col-compact {
+  @apply px-2;
+}
+
+.mdp-admin .mdp-dynamic-table tbody tr {
+  @apply border-b border-slate-200;
+}
+
+.mdp-admin .mdp-dynamic-table tbody tr:last-child {
+  @apply border-b-0;
+}
+
+.mdp-admin .mdp-btn-primary {
+  @apply bg-mdp-brand text-white shadow-sm transition-colors duration-200;
+}
+
+.mdp-admin .mdp-btn-primary:hover {
+  @apply bg-mdp-brand-dark;
+  transform: none;
+  box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+}
+
+.mdp-admin .mdp-btn-outline {
+  @apply bg-white text-slate-700 border border-slate-300 shadow-sm transition-colors duration-200;
+}
+
+.mdp-admin .mdp-btn-outline:hover {
+  @apply bg-slate-50 border-slate-400;
+  transform: none;
+  box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+}
+
+.mdp-admin .mdp-modal-callout {
+  @apply rounded-xl border border-mdp-brand/30 bg-purple-50/80 px-4 py-3 text-sm leading-relaxed text-mdp-brand-dark;
+}
+
+.mdp-admin .mdp-modal-lead {
+  @apply text-sm leading-relaxed text-slate-700;
+}
+
+.mdp-surface {
+  @apply transition-[box-shadow,transform,border-color] duration-300 ease-out;
+}
+
+.mdp-surface:hover {
+  @apply shadow-md -translate-y-0.5;
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .mdp-glass-card {
+    background: rgba(255, 255, 255, 0.95);
+  }
+}
+
+.mdp-glass-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(225, 190, 231, 0.55);
+  box-shadow: 0 8px 32px 0 rgba(156, 39, 176, 0.08);
+  border-radius: 1rem;
+}
+
+.mdp-glossy-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.mdp-glossy-shine::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.45) 0%,
+    rgba(255, 255, 255, 0) 45%,
+    rgba(225, 190, 231, 0.18) 100%
+  );
+  border-radius: inherit;
+}
+
+.mdp-glossy-btn-primary {
+  background: linear-gradient(135deg, #ab47bc 0%, #7b1fa2 100%);
+  box-shadow: 0 4px 14px 0 rgba(156, 39, 176, 0.35);
+  color: white;
+  transition: all 0.2s ease-in-out;
+}
+
+.mdp-glossy-btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px 0 rgba(156, 39, 176, 0.45);
+}
+
+.mdp-glossy-btn-outline {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(243, 229, 245, 0.65) 100%);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(156, 39, 176, 0.25);
+  box-shadow: 0 4px 12px 0 rgba(156, 39, 176, 0.08);
+  color: #7b1fa2;
+  transition: all 0.2s ease-in-out;
+}
+
+.mdp-glossy-btn-outline:hover {
+  transform: translateY(-1px);
+  border-color: rgba(156, 39, 176, 0.4);
+  box-shadow: 0 6px 16px 0 rgba(156, 39, 176, 0.12);
+}
+
+.mdp-table-head {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(8px);
+}
+
+.mdp-filter-input {
+  @apply rounded-xl border text-sm bg-white/75 backdrop-blur-md;
+  border-color: rgba(156, 39, 176, 0.22);
+}
+
+.mdp-filter-input:focus {
+  @apply ring-2 ring-mdp-brand/40 border-mdp-brand outline-none;
+}
+
+.mdp-sidebar {
+  background: linear-gradient(180deg, #ab47bc 0%, #7b1fa2 100%);
+  position: relative;
+}
+
+.mdp-sidebar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  backdrop-filter: blur(10px);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 40%);
+  border-radius: inherit;
+}
+
+.mdp-nav-active {
+  background: rgba(255, 255, 255, 0.92);
+  color: #7b1fa2 !important;
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.8),
+    0 4px 12px rgba(123, 31, 162, 0.25);
+}
+
+.mdp-nav-active svg {
+  color: #7b1fa2 !important;
+}
+
+.mdp-nav-active span {
+  color: #7b1fa2 !important;
+  font-weight: 600;
+}
+
+.angsmart-surface {
+  @apply transition-[box-shadow,transform,border-color] duration-300 ease-out;
+}
+
+.angsmart-surface:hover {
+  @apply shadow-md -translate-y-0.5;
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .angsmart-glass-card {
+    background: rgba(255, 255, 255, 0.95);
+  }
+}
+
+.angsmart-glass-card {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(79, 195, 247, 0.5);
+  box-shadow:
+    0 1px 2px 0 rgba(2, 136, 209, 0.06),
+    0 8px 24px 0 rgba(2, 136, 209, 0.1);
+  border-radius: 1rem;
+}
+
+.angsmart-glossy-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.angsmart-glossy-shine::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.45) 0%,
+    rgba(255, 255, 255, 0) 45%,
+    rgba(179, 229, 252, 0.2) 100%
+  );
+  border-radius: inherit;
+}
+
+.angsmart-glossy-btn-primary {
+  background: linear-gradient(135deg, #29b6f6 0%, #0288d1 100%);
+  box-shadow: 0 4px 14px 0 rgba(2, 136, 209, 0.35);
+  color: white;
+  transition: all 0.2s ease-in-out;
+}
+
+.angsmart-glossy-btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px 0 rgba(2, 136, 209, 0.45);
+}
+
+.angsmart-glossy-btn-secondary {
+  background: linear-gradient(135deg, #b3e5fc 0%, #81d4fa 100%);
+  box-shadow: 0 4px 12px 0 rgba(41, 182, 246, 0.25);
+  color: #0288d1;
+  transition: all 0.2s ease-in-out;
+}
+
+.angsmart-glossy-btn-secondary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px 0 rgba(41, 182, 246, 0.32);
+}
+
+.angsmart-glossy-btn-outline {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(179, 229, 252, 0.55) 100%);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(79, 195, 247, 0.35);
+  box-shadow: 0 4px 12px 0 rgba(2, 136, 209, 0.08);
+  color: #0288d1;
+  transition: all 0.2s ease-in-out;
+}
+
+.angsmart-glossy-btn-outline:hover {
+  transform: translateY(-1px);
+  border-color: rgba(41, 182, 246, 0.5);
+  box-shadow: 0 6px 16px 0 rgba(2, 136, 209, 0.12);
+}
+
+.angsmart-sidebar {
+  background: linear-gradient(180deg, #29b6f6 0%, #0288d1 100%);
+  position: relative;
+}
+
+.angsmart-sidebar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  backdrop-filter: blur(10px);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 40%);
+  border-radius: inherit;
+}
+
+.angsmart-nav-active {
+  background: rgba(255, 255, 255, 0.92);
+  color: #0288d1 !important;
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.8),
+    0 4px 12px rgba(41, 182, 246, 0.25);
+}
+
+.angsmart-nav-active svg {
+  color: #0288d1 !important;
+}
+
+.angsmart-nav-active span {
+  color: #0288d1 !important;
+  font-weight: 600;
+}
+
+.angsmart-table-head {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(8px);
+}
+
+.angsmart-filter-input {
+  @apply rounded-xl border text-sm bg-white/75 backdrop-blur-md;
+  border-color: rgba(79, 195, 247, 0.35);
+}
+
+.angsmart-filter-input:focus {
+  @apply ring-2 ring-angsmart-brand/40 border-angsmart-brand outline-none;
+}
+
+.angsmart-stat-icon-glass {
+  @apply flex h-14 w-14 items-center justify-center rounded-2xl border border-white/60 bg-white/45 shadow-sm backdrop-blur-md;
+}
+
+.angsmart-stat-icon-badge {
+  @apply flex h-12 w-12 items-center justify-center rounded-full border border-white/60 bg-white/45 shadow-sm backdrop-blur-md;
+}
+
+@keyframes angsmartSkeletonShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.angsmart-skeleton-block {
+  @apply h-4 rounded-md;
+  background: linear-gradient(
+    90deg,
+    rgba(179, 229, 252, 0.4) 0%,
+    rgba(255, 255, 255, 0.85) 50%,
+    rgba(179, 229, 252, 0.4) 100%
+  );
+  background-size: 200% 100%;
+  animation: angsmartSkeletonShimmer 1.2s ease-in-out infinite;
+}
+
+.angsmart-table-skeleton-row td {
+  @apply py-3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-page-enter,
+  .animate-element,
+  .animate-fade-slide,
+  .animate-testimonial,
+  .group:hover .group-hover\:animate-shake,
+  .animate-shake {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .ansafe-surface:hover,
+  .ansafe-glossy-btn-primary:hover,
+  .ansafe-glossy-btn-secondary:hover,
+  .ansafe-glossy-btn-outline:hover {
+    transform: none;
+  }
+
+  .ansafe-skeleton-block {
+    animation: none;
+    background: rgba(255, 224, 178, 0.45);
+  }
+
+  .angsmart-surface:hover,
+  .angsmart-glossy-btn-primary:hover,
+  .angsmart-glossy-btn-secondary:hover,
+  .angsmart-glossy-btn-outline:hover {
+    transform: none;
+  }
+
+  .angsmart-skeleton-block {
+    animation: none;
+    background: rgba(179, 229, 252, 0.45);
+  }
+}
+
+.portal-shell {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.portal-launcher-main {
+  scrollbar-gutter: stable;
+  -webkit-overflow-scrolling: touch;
+}
+
+.portal-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-color: #f1f5f9;
+}
+
+.portal-dot-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.15;
+  background-image: radial-gradient(circle, rgba(148, 163, 184, 0.55) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.portal-background-decor {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.portal-blue-motion {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(56px);
+  opacity: 0.55;
+  will-change: transform;
+  animation: portal-blue-motion-drift 22s ease-in-out infinite alternate;
+}
+
+.portal-blue-motion--one {
+  top: -6%;
+  left: -4%;
+  width: min(42vw, 22rem);
+  height: min(28vw, 14rem);
+  background: linear-gradient(105deg, rgba(47, 120, 200, 0.32) 0%, rgba(14, 87, 255, 0.2) 55%, rgba(99, 154, 233, 0.1) 100%);
+  opacity: 0.38;
+  animation-duration: 26s;
+}
+
+.portal-blue-motion--two {
+  right: -6%;
+  top: 56%;
+  width: min(36vw, 18rem);
+  height: min(24vw, 12rem);
+  background: linear-gradient(250deg, rgba(5, 100, 245, 0.4) 0%, rgba(47, 120, 200, 0.45) 100%);
+  animation-delay: -8s;
+  animation-duration: 20s;
+}
+
+.portal-blue-motion--three {
+  bottom: 6%;
+  left: 28%;
+  width: min(50vw, 26rem);
+  height: min(22vw, 11rem);
+  background: linear-gradient(90deg, rgba(47, 120, 200, 0.35) 0%, rgba(148, 197, 240, 0.25) 100%);
+  animation-delay: -14s;
+  opacity: 0.4;
+}
+
+@keyframes portal-blue-motion-drift {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(var(--portal-motion-rotate, -12deg)) scale(1);
+  }
+
+  100% {
+    transform: translate3d(2.5rem, 1.25rem, 0) rotate(calc(var(--portal-motion-rotate, -12deg) + 6deg)) scale(1.06);
+  }
+}
+
+.portal-blue-motion--one {
+  --portal-motion-rotate: -14deg;
+}
+
+.portal-blue-motion--two {
+  --portal-motion-rotate: 18deg;
+}
+
+.portal-blue-motion--three {
+  --portal-motion-rotate: -6deg;
+}
+
+.portal-decor-art {
+  position: absolute;
+  opacity: 0.26;
+  filter: drop-shadow(0 20px 32px rgba(47, 120, 200, 0.18));
+}
+
+.portal-decor-art--capsule {
+  left: 4%;
+  bottom: 10%;
+  width: min(38vw, 16rem);
+  --portal-decor-rotate: -22deg;
+  animation: portal-decor-capsule-sway 9s ease-in-out infinite;
+}
+
+.guest-portal-background .portal-decor-art--pill {
+  right: 4%;
+  top: 10%;
+}
+
+.portal-decor-art--pill {
+  right: 30%;
+  top: 8%;
+  width: min(26vw, 10.5rem);
+  opacity: 0.3;
+  --portal-decor-rotate: 14deg;
+  animation: portal-decor-pill-bob 7s ease-in-out infinite;
+  animation-delay: -1.5s;
+}
+
+@media (max-width: 1023px) {
+  .portal-background-decor--launcher .portal-decor-art--pill {
+    right: 4%;
+  }
+}
+
+@keyframes portal-decor-capsule-sway {
+  0%,
+  100% {
+    transform: translate3d(-1.25rem, 0, 0) rotate(var(--portal-decor-rotate, 0deg));
+  }
+
+  50% {
+    transform: translate3d(1.25rem, 0, 0) rotate(var(--portal-decor-rotate, 0deg));
+  }
+}
+
+@keyframes portal-decor-pill-bob {
+  0%,
+  100% {
+    transform: translate3d(0, -1rem, 0) rotate(var(--portal-decor-rotate, 0deg));
+  }
+
+  50% {
+    transform: translate3d(0, 1rem, 0) rotate(var(--portal-decor-rotate, 0deg));
+  }
+}
+
+.portal-background-decor--surgicare .portal-decor-art {
+  filter: drop-shadow(0 20px 32px rgba(5, 150, 105, 0.2));
+}
+
+.portal-background-decor--ansafe .portal-decor-art {
+  filter: drop-shadow(0 20px 32px rgba(255, 152, 0, 0.22));
+  opacity: 0.24;
+}
+
+.portal-background-decor--ansafe .portal-decor-art--pill {
+  opacity: 0.28;
+}
+
+.surgicare-patient-portal-background .portal-decor-art--pill {
+  right: 4%;
+  top: 10%;
+}
+
+.ansafe-patient-portal-background .portal-decor-art--pill {
+  right: 4%;
+  top: 10%;
+}
+
+.surgicare-patient-portal-background .portal-blue-motion--one {
+  background: linear-gradient(
+    105deg,
+    rgba(5, 150, 105, 0.32) 0%,
+    rgba(16, 185, 129, 0.22) 55%,
+    rgba(110, 231, 183, 0.12) 100%
+  );
+  opacity: 0.38;
+}
+
+.surgicare-patient-portal-background .portal-blue-motion--two {
+  background: linear-gradient(250deg, rgba(4, 120, 87, 0.35) 0%, rgba(5, 150, 105, 0.42) 100%);
+}
+
+.surgicare-patient-portal-background .portal-blue-motion--three {
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.32) 0%, rgba(167, 243, 208, 0.22) 100%);
+  opacity: 0.4;
+}
+
+.ansafe-patient-portal-background .portal-blue-motion--one {
+  background: linear-gradient(
+    105deg,
+    rgba(255, 152, 0, 0.28) 0%,
+    rgba(245, 124, 0, 0.2) 55%,
+    rgba(255, 224, 178, 0.14) 100%
+  );
+  opacity: 0.34;
+}
+
+.ansafe-patient-portal-background .portal-blue-motion--two {
+  background: linear-gradient(250deg, rgba(230, 81, 0, 0.32) 0%, rgba(255, 152, 0, 0.38) 100%);
+}
+
+.ansafe-patient-portal-background .portal-blue-motion--three {
+  background: linear-gradient(90deg, rgba(255, 183, 77, 0.3) 0%, rgba(255, 243, 224, 0.22) 100%);
+  opacity: 0.36;
+}
+
+.clinical-staff-portal-ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+@media (min-width: 1024px) {
+  .clinical-staff-portal-ambient {
+    left: calc(16rem + 1rem);
+  }
+}
+
+.clinical-staff-portal-ambient .portal-decor-art--pill {
+  right: 4%;
+  top: 10%;
+}
+
+.portal-background-decor--angsmart .portal-decor-art {
+  filter: drop-shadow(0 20px 32px rgba(41, 182, 246, 0.22));
+  opacity: 0.24;
+}
+
+.portal-background-decor--angsmart .portal-decor-art--pill {
+  opacity: 0.28;
+}
+
+.portal-background-decor--mdp .portal-decor-art {
+  filter: drop-shadow(0 20px 32px rgba(156, 39, 176, 0.22));
+  opacity: 0.24;
+}
+
+.portal-background-decor--mdp .portal-decor-art--pill {
+  opacity: 0.28;
+}
+
+.portal-background-decor--nurse .portal-decor-art {
+  filter: drop-shadow(0 20px 32px rgba(39, 39, 42, 0.2));
+  opacity: 0.24;
+}
+
+.portal-background-decor--nurse .portal-decor-art--pill {
+  opacity: 0.28;
+}
+
+.clinical-staff-portal-ambient--surgicare .portal-blue-motion--one {
+  background: linear-gradient(
+    105deg,
+    rgba(5, 150, 105, 0.26) 0%,
+    rgba(16, 185, 129, 0.18) 55%,
+    rgba(110, 231, 183, 0.1) 100%
+  );
+  opacity: 0.32;
+}
+
+.clinical-staff-portal-ambient--surgicare .portal-blue-motion--two {
+  background: linear-gradient(250deg, rgba(4, 120, 87, 0.28) 0%, rgba(5, 150, 105, 0.34) 100%);
+}
+
+.clinical-staff-portal-ambient--surgicare .portal-blue-motion--three {
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.26) 0%, rgba(167, 243, 208, 0.18) 100%);
+  opacity: 0.34;
+}
+
+.clinical-staff-portal-ambient--ansafe .portal-blue-motion--one {
+  background: linear-gradient(
+    105deg,
+    rgba(255, 152, 0, 0.22) 0%,
+    rgba(245, 124, 0, 0.16) 55%,
+    rgba(255, 224, 178, 0.11) 100%
+  );
+  opacity: 0.3;
+}
+
+.clinical-staff-portal-ambient--ansafe .portal-blue-motion--two {
+  background: linear-gradient(250deg, rgba(230, 81, 0, 0.26) 0%, rgba(255, 152, 0, 0.32) 100%);
+}
+
+.clinical-staff-portal-ambient--ansafe .portal-blue-motion--three {
+  background: linear-gradient(90deg, rgba(255, 183, 77, 0.24) 0%, rgba(255, 243, 224, 0.18) 100%);
+  opacity: 0.32;
+}
+
+.clinical-staff-portal-ambient--angsmart .portal-blue-motion--one {
+  background: linear-gradient(
+    105deg,
+    rgba(41, 182, 246, 0.26) 0%,
+    rgba(2, 136, 209, 0.18) 55%,
+    rgba(129, 212, 250, 0.11) 100%
+  );
+  opacity: 0.32;
+}
+
+.clinical-staff-portal-ambient--angsmart .portal-blue-motion--two {
+  background: linear-gradient(250deg, rgba(2, 136, 209, 0.28) 0%, rgba(41, 182, 246, 0.34) 100%);
+}
+
+.clinical-staff-portal-ambient--angsmart .portal-blue-motion--three {
+  background: linear-gradient(90deg, rgba(79, 195, 247, 0.26) 0%, rgba(179, 229, 252, 0.18) 100%);
+  opacity: 0.34;
+}
+
+.clinical-staff-portal-ambient--mdp .portal-blue-motion--one {
+  background: linear-gradient(
+    105deg,
+    rgba(156, 39, 176, 0.24) 0%,
+    rgba(123, 31, 162, 0.17) 55%,
+    rgba(206, 147, 216, 0.1) 100%
+  );
+  opacity: 0.3;
+}
+
+.clinical-staff-portal-ambient--mdp .portal-blue-motion--two {
+  background: linear-gradient(250deg, rgba(106, 27, 154, 0.26) 0%, rgba(156, 39, 176, 0.32) 100%);
+}
+
+.clinical-staff-portal-ambient--mdp .portal-blue-motion--three {
+  background: linear-gradient(90deg, rgba(171, 71, 188, 0.24) 0%, rgba(243, 229, 245, 0.18) 100%);
+  opacity: 0.32;
+}
+
+.clinical-staff-portal-ambient--nurse .portal-blue-motion--one {
+  background: linear-gradient(
+    105deg,
+    rgba(113, 113, 122, 0.22) 0%,
+    rgba(82, 82, 91, 0.16) 55%,
+    rgba(228, 228, 231, 0.12) 100%
+  );
+  opacity: 0.3;
+}
+
+.clinical-staff-portal-ambient--nurse .portal-blue-motion--two {
+  background: linear-gradient(250deg, rgba(63, 63, 70, 0.24) 0%, rgba(113, 113, 122, 0.28) 100%);
+}
+
+.clinical-staff-portal-ambient--nurse .portal-blue-motion--three {
+  background: linear-gradient(90deg, rgba(82, 82, 91, 0.22) 0%, rgba(244, 244, 245, 0.18) 100%);
+  opacity: 0.32;
+}
+
+.portal-surface-depth {
+  background-color: #fff;
+  border: 1px solid #e2e8f0;
+  box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 1);
+}
+
+.portal-module-card {
+  background-color: #fff;
+  border: 1px solid #e2e8f0;
+  box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 1);
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.portal-module-card:hover {
+  border-color: #cbd5e1;
+  background-color: #fafbfc;
+  box-shadow:
+    inset 0 1px 0 0 rgb(255 255 255 / 1),
+    inset 0 -1px 0 0 rgb(226 232 240 / 0.65);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portal-blue-motion,
+  .portal-decor-art {
+    animation: none;
+  }
+}
+
+.auth-portal-card {
+  @apply w-full max-w-6xl flex flex-col overflow-hidden rounded-xl border border-rs-border/60 bg-rs-surface shadow-lg shadow-rs-text-primary/5 lg:min-h-[640px] lg:flex-row;
+}
+
+.auth-portal-simple-card {
+  @apply w-full rounded-xl border border-rs-border/60 bg-rs-surface p-6 shadow-lg shadow-rs-text-primary/5 sm:p-8;
+}
+
+.auth-portal-title {
+  @apply text-center text-3xl font-semibold leading-tight tracking-tight text-rs-text-primary sm:text-4xl;
+}
+
+.auth-portal-label {
+  @apply block text-sm font-medium text-rs-text-secondary;
+}
+
+.auth-portal-input {
+  @apply w-full rounded-xl border-0 bg-rs-background px-4 py-3.5 text-sm text-rs-text-primary placeholder:text-rs-text-secondary/60 focus:outline-none focus:ring-2 focus:ring-landing-highlight/35;
+}
+
+.auth-portal-textarea {
+  @apply min-h-[6rem] w-full resize-y rounded-xl border-0 bg-rs-background px-4 py-3.5 text-sm text-rs-text-primary placeholder:text-rs-text-secondary/60 focus:outline-none focus:ring-2 focus:ring-landing-highlight/35;
+}
+
+.auth-portal-btn-primary {
+  @apply landing-glossy-cta-hero w-full justify-center px-4 py-3.5 text-sm;
+}
+
+.auth-portal-btn-secondary {
+  @apply inline-flex w-full items-center justify-center rounded-xl border border-landing-highlight/35 bg-white px-4 py-3.5 text-sm font-semibold text-landing-highlight shadow-sm transition hover:bg-landing-highlight/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-landing-highlight/35 focus-visible:ring-offset-2 focus-visible:ring-offset-rs-surface active:scale-[0.99];
+}
+
+.profile-settings-label {
+  @apply block text-sm font-medium text-slate-700;
+}
+
+.profile-settings-input {
+  @apply mt-1 block w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm transition;
+}
+
+.profile-settings-input:focus {
+  @apply border-landing-highlight/40 outline-none ring-2 ring-landing-highlight/30;
+}
+
+.profile-btn-primary {
+  @apply inline-flex items-center justify-center rounded-xl px-5 py-2.5 text-sm font-semibold text-white shadow-md transition;
+  background-color: #2f78c8;
+}
+
+.profile-btn-primary:hover {
+  @apply -translate-y-0.5 shadow-lg brightness-95;
+}
+
+.profile-btn-primary:focus-visible {
+  @apply outline-none ring-2 ring-landing-highlight/40 ring-offset-2;
+}
+
+.profile-btn-secondary {
+  @apply inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50;
+}
+
+.profile-btn-secondary:focus-visible {
+  @apply outline-none ring-2 ring-slate-300 ring-offset-2;
+}
+
+.profile-settings-tab {
+  @apply shrink-0 rounded-xl px-4 py-2 text-sm font-semibold text-slate-600 transition;
+}
+
+.profile-settings-tab-active {
+  @apply bg-white text-landing-highlight shadow-sm ring-1 ring-landing-highlight/25;
+}
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
+}
+
+html::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+html::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 10px;
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 10px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.landing-glossy-cta {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl font-bold text-white shadow-md transition-all duration-200 active:scale-95;
+  background-color: #059669;
+}
+
+.landing-glossy-cta:hover {
+  @apply shadow-lg -translate-y-0.5 brightness-95;
+}
+
+.landing-glossy-cta-orange {
+  background-color: #059669;
+}
+
+.landing-glossy-cta-orange:hover {
+  @apply brightness-95;
+}
+
+.landing-hero-emphasis {
+  color: #2f78c8;
+  text-decoration: underline;
+  text-decoration-color: #2f78c8;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 2px;
+}
+
+.landing-service-index {
+  font-size: clamp(4rem, 12vw, 7rem);
+  line-height: 1;
+  font-weight: 700;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(47, 120, 200, 0.35);
+}
+
+.landing-service-card {
+  border-color: rgba(47, 120, 200, 0.18);
+  box-shadow:
+    0 4px 6px -1px rgba(14, 87, 255, 0.08),
+    0 12px 28px -4px rgba(47, 120, 200, 0.18);
+}
+
+.landing-service-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(47, 120, 200, 0.12), transparent 70%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.landing-service-card-scrim {
+  background: linear-gradient(
+    to top,
+    rgba(47, 120, 200, 0.52) 0%,
+    rgba(47, 120, 200, 0.28) 45%,
+    rgba(47, 120, 200, 0.12) 100%
+  );
+  transition: opacity 0.35s ease;
+}
+
+.landing-service-card-img {
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.landing-service-card-panel {
+  transition:
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.35s ease;
+}
+
+@media (min-width: 768px) {
+  .landing-service-card:hover,
+  .landing-service-card:focus-within {
+    box-shadow:
+      0 8px 12px -2px rgba(14, 87, 255, 0.12),
+      0 20px 36px -6px rgba(47, 120, 200, 0.28);
+  }
+
+  .landing-service-card:hover .landing-service-card-img,
+  .landing-service-card:focus-within .landing-service-card-img {
+    transform: scale(1.05);
+  }
+
+  .landing-service-card:hover .landing-service-card-scrim,
+  .landing-service-card:focus-within .landing-service-card-scrim {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-service-card-img,
+  .landing-service-card-panel {
+    transition: none;
+  }
+
+  @media (min-width: 768px) {
+    .landing-service-card:hover .landing-service-card-img,
+    .landing-service-card:focus-within .landing-service-card-img {
+      transform: none;
+    }
+
+    .landing-service-card .landing-service-card-title {
+      opacity: 0 !important;
+    }
+
+    .landing-service-card .landing-service-card-panel {
+      opacity: 1 !important;
+      transform: translateY(0) !important;
+      pointer-events: auto !important;
+    }
+  }
+}
+
+.landing-glossy-cta-hero {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl font-bold text-white shadow-md transition-all duration-200 active:scale-95;
+  background-color: #2f78c8;
+}
+
+.landing-glossy-cta-hero:hover {
+  @apply shadow-lg -translate-y-0.5 brightness-95;
+}
+
+.landing-path-visual-scrim {
+  background: linear-gradient(
+    to top,
+    rgba(47, 120, 200, 0.45) 0%,
+    rgba(47, 120, 200, 0.15) 50%,
+    rgba(47, 120, 200, 0.08) 100%
+  );
+}
+
+.landing-path-visual-img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.landing-path-visual-img.is-active {
+  opacity: 1;
+}
+
+.landing-facility-slide {
+  opacity: 0;
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.landing-facility-slide.is-active {
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 1;
+}
+
+.landing-facility-panel {
+  background-color: #2f78c8;
+}
+
+.landing-facility-bottom {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.35) 55%, transparent 100%);
+  padding-top: 1rem;
+}
+
+.landing-facility-hitzone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 20;
+  width: 33.333%;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  padding: 0;
+}
+
+.landing-facility-hitzone:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.85);
+}
+
+.landing-facility-hitzone-prev {
+  left: 0;
+}
+
+.landing-facility-hitzone-next {
+  right: 0;
+}
+
+.landing-facility-dash {
+  display: block;
+  padding: 6px 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.landing-facility-dash-track {
+  display: block;
+  width: 2.5rem;
+  height: 2px;
+  overflow: hidden;
+  background-color: rgba(255, 255, 255, 0.35);
+  transition: width 0.25s ease;
+}
+
+.landing-facility-dash.is-active .landing-facility-dash-track {
+  width: 3rem;
+}
+
+.landing-facility-dash-fill {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background-color: #fff;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.landing-facility-dash-fill.is-running {
+  animation: landingFacilityDashFill var(--dash-duration, 5500ms) linear forwards;
+}
+
+@keyframes landingFacilityDashFill {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.landing-facility-dash:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.9);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-facility-slide {
+    transition: none;
+  }
+
+  .landing-facility-dash.is-active .landing-facility-dash-fill {
+    transform: scaleX(1);
+    animation: none;
+  }
+}
+
+.landing-html {
+  background-color: #000;
+}
+
+.landing-page main {
+  flex: 1 0 auto;
+}
+
+.landing-footer {
+  flex-shrink: 0;
+  background-color: #000;
+  padding-bottom: calc(2.5rem + env(safe-area-inset-bottom, 0px));
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size:
+    48px 48px,
+    48px 48px,
+    12px 12px,
+    12px 12px;
+  background-position: center;
+}
+
+.landing-footer-contact-icon {
+  color: #2f78c8;
+}
+
+.landing-footer-cta {
+  align-items: center;
+  border-radius: 9999px;
+  background-color: #2f78c8;
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.625rem 1.5rem;
+  transition: filter 0.2s ease;
+}
+
+.landing-footer-cta:hover {
+  filter: brightness(1.08);
+}
+
+.landing-footer-nav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.landing-footer-nav li {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.landing-footer-nav a {
+  display: block;
+  padding: 0.625rem 0;
+  color: rgba(255, 255, 255, 0.8);
+  transition: color 0.2s ease;
+}
+
+.landing-footer-nav a:hover {
+  color: #fff;
+}
+
+.landing-footer-nav a:focus-visible {
+  outline: none;
+  border-radius: 2px;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.5);
+}
+
+.landing-footer-accordion-trigger {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: transparent;
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+}
+
+.landing-footer-accordion-trigger:focus-visible {
+  outline: none;
+  border-radius: 2px;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.5);
+}
+
+.landing-footer-accordion-chevron {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: rgba(255, 255, 255, 0.7);
+  transition: transform 0.2s ease;
+}
+
+.landing-footer-accordion-chevron.is-open {
+  transform: rotate(180deg);
+}
+
+@media (min-width: 1024px) {
+  .landing-footer-accordion-trigger {
+    display: none;
+  }
+
+  .landing-footer-nav-col {
+    border-bottom: none;
+  }
+}
+
+.landing-footer-social {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.landing-footer-social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #2f78c8;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.landing-footer-social-link:hover {
+  background-color: #fff;
+  transform: translateY(-1px);
+}
+
+.landing-footer-social-link:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.5);
+}
+
+.landing-path-track {
+  --path-progress: 0;
+}
+
+.landing-path-line-fill {
+  background-color: #2f78c8;
+  transform: scaleY(var(--path-progress, 0));
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.landing-path-step {
+  opacity: 0;
+  transform: translateY(2rem);
+  transition:
+    opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--step-index, 0) * 80ms);
+}
+
+.landing-path-step.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.landing-path-step.is-visible .landing-path-marker {
+  border-color: #2f78c8;
+  background-color: #2f78c8;
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(47, 120, 200, 0.35);
+}
+
+.landing-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.landing-revealed {
+  animation: fadeSlideIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-path-step {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .landing-path-visual-img {
+    transition: none;
+  }
+
+  .landing-path-visual-img:not(.is-active) {
+    opacity: 0;
+  }
+
+  .landing-path-line-fill {
+    transform: scaleY(1);
+    transition: none;
+  }
+
+  .landing-reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .landing-revealed {
+    animation: none;
+  }
+}
+
+/* ANSafe patient portal canvas */
+.ansafe-patient-canvas {
+  @apply min-h-screen font-ansafe text-rs-text-primary bg-ansafe-canvas;
+}
+
+.ansafe-patient-canvas > *:not(.clinical-patient-portal-ambient) {
+  position: relative;
+}
+
+.clinical-patient-portal-ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+.landing-portal-ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+.landing-portal-background .portal-decor-art--pill {
+  right: 4%;
+  top: 10%;
+}
+
+.portal-background-decor--landing .portal-decor-art {
+  filter: drop-shadow(0 20px 32px rgba(47, 120, 200, 0.2));
+}
+
+.landing-portal-background .portal-blue-motion--one {
+  background: linear-gradient(
+    105deg,
+    rgba(47, 120, 200, 0.34) 0%,
+    rgba(14, 87, 255, 0.22) 55%,
+    rgba(99, 154, 233, 0.12) 100%
+  );
+  opacity: 0.4;
+}
+
+.landing-portal-background .portal-blue-motion--two {
+  background: linear-gradient(250deg, rgba(14, 87, 255, 0.32) 0%, rgba(47, 120, 200, 0.4) 100%);
+}
+
+.landing-portal-background .portal-blue-motion--three {
+  background: linear-gradient(90deg, rgba(47, 120, 200, 0.36) 0%, rgba(184, 221, 248, 0.24) 100%);
+  opacity: 0.42;
+}
+
+.landing-portal-background .portal-decor-art {
+  opacity: 0.34;
+}
+
+.landing-portal-background .portal-decor-art--pill {
+  opacity: 0.38;
+}
+
+@media (min-width: 1024px) {
+  .landing-page #hero {
+    background-color: transparent;
+  }
+
+  .landing-page #services {
+    background-color: rgb(248 250 252 / 0.62);
+  }
+
+  .landing-page #about,
+  .landing-page #patient-care {
+    background-color: rgb(255 255 255 / 0.65);
+  }
+}
+
+.ansafe-patient-header {
+  @apply sticky top-0 z-30 px-4 sm:px-6 lg:px-8 pt-3 md:pt-4;
+}
+
+.ansafe-patient-header-card {
+  @apply rounded-xl border border-ansafe-brand-mid/40 bg-gradient-to-br from-ansafe-brand to-ansafe-brand-dark text-white shadow-sm px-4 py-3 transition-shadow duration-200 ease-out md:px-5 md:py-3.5;
+}
+
+.ansafe-patient-header-card--scrolled {
+  @apply shadow-md;
+}
+
+.ansafe-patient-header-brand {
+  @apply font-bold text-white;
+}
+
+.ansafe-patient-header-tagline {
+  @apply text-white/75;
+}
+
+.ansafe-patient-header-card [aria-label='Pemilih aplikasi'] {
+  @apply text-white hover:text-white/90;
+}
+
+.ansafe-patient-header-card [aria-label='Pemilih aplikasi'] span[aria-hidden='true'] {
+  @apply border-white/30 bg-white/15 text-white sm:border-0 sm:bg-transparent;
+}
+
+.ansafe-patient-header-card [aria-label='Buka profil']:hover {
+  @apply bg-white/10;
+}
+
+.ansafe-patient-header-card [aria-label='Buka profil'] .ansafe-patient-header-profile-name {
+  @apply text-white;
+}
+
+.ansafe-patient-header-card [aria-label='Buka profil'] .ansafe-patient-header-profile-role {
+  @apply text-white/75;
+}
+
+.ansafe-patient-card {
+  @apply rounded-2xl border border-rs-border/60 bg-white text-rs-text-primary shadow-sm;
+}
+
+.ansafe-patient-disclaimer {
+  @apply rounded-2xl border border-rs-warning/60 bg-white text-sm text-rs-text-primary leading-relaxed shadow-sm;
+}
+
+/* Card identitas — gradien amber ANSafe, latar putih dominan (paralel Surgicare pasien) */
+.ansafe-patient-identity-gradient-card {
+  position: relative;
+  overflow: hidden;
+  border-color: rgba(245, 124, 0, 0.22);
+  background-color: #ffffff;
+  background-image: linear-gradient(
+    148deg,
+    #ffffff 0%,
+    #ffffff 42%,
+    #fffefb 58%,
+    #fff8f0 74%,
+    rgba(255, 243, 224, 0.75) 88%,
+    rgba(255, 224, 178, 0.45) 100%
+  );
+  box-shadow:
+    0 1px 2px 0 rgba(15, 23, 42, 0.05),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+}
+
+.ansafe-patient-identity-gradient-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    radial-gradient(
+      ellipse 90% 70% at 100% 100%,
+      rgba(255, 183, 77, 0.28) 0%,
+      rgba(245, 124, 0, 0.1) 42%,
+      transparent 68%
+    ),
+    linear-gradient(
+      125deg,
+      rgba(255, 255, 255, 0.85) 0%,
+      rgba(255, 255, 255, 0.35) 38%,
+      transparent 62%
+    );
+}
+
+.ansafe-patient-identity-gradient-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(
+    160deg,
+    transparent 52%,
+    rgba(255, 255, 255, 0.45) 58%,
+    rgba(255, 255, 255, 0.12) 60%,
+    transparent 66%
+  );
+  opacity: 0.7;
+}
+
+.ansafe-patient-status-alert {
+  @apply rounded-xl border border-ansafe-brand-mid/35 bg-white px-4 py-3 text-sm text-ansafe-brand-dark;
+}
+
+.ansafe-patient-canvas .ansafe-glass-card {
+  background: #ffffff;
+  backdrop-filter: none;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+}
+
+.ansafe-patient-canvas .ansafe-table-head {
+  background: #f8fafc;
+  backdrop-filter: none;
+}
+
+.ansafe-patient-canvas .ansafe-dynamic-table {
+  @apply table-fixed w-full text-sm;
+}
+
+.ansafe-patient-canvas .ansafe-dynamic-table th,
+.ansafe-patient-canvas .ansafe-dynamic-table td {
+  @apply truncate max-w-0;
+}
+
+.ansafe-patient-canvas .ansafe-dynamic-table th.ansafe-table-th {
+  @apply px-3 py-2.5 text-left align-middle;
+}
+
+.ansafe-patient-canvas .ansafe-dynamic-table td.ansafe-table-td {
+  @apply px-3 py-2.5 text-left align-middle;
+}
+
+.ansafe-patient-canvas .ansafe-dynamic-table th.ansafe-table-cell-wrap,
+.ansafe-patient-canvas .ansafe-dynamic-table td.ansafe-table-cell-wrap {
+  max-width: none;
+  overflow: visible;
+  white-space: normal;
+  vertical-align: top;
+}
+
+.ansafe-patient-canvas .ansafe-dynamic-table tbody tr {
+  @apply border-b border-slate-200;
+}
+
+.ansafe-patient-canvas .ansafe-dynamic-table tbody tr:last-child {
+  @apply border-b-0;
+}
+
+/* Ringkasan MFS: ukuran & kontras lebih mudah dibaca pasien lansia */
+.ansafe-patient-canvas .ansafe-patient-readable-table .ansafe-dynamic-table {
+  @apply text-base leading-relaxed;
+}
+
+.ansafe-patient-canvas .ansafe-patient-readable-table .ansafe-dynamic-table th.ansafe-table-th {
+  @apply px-4 py-3.5 text-rs-text-primary;
+}
+
+.ansafe-patient-canvas .ansafe-patient-readable-table .ansafe-dynamic-table td.ansafe-table-td {
+  @apply px-4 py-3.5;
+}
+
+.ansafe-patient-canvas .ansafe-btn-primary {
+  @apply bg-ansafe-brand text-white shadow-sm transition-colors duration-200;
+}
+
+.ansafe-patient-canvas .ansafe-btn-primary:hover {
+  @apply bg-ansafe-brand-mid;
+  transform: none;
+  box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .surgicare-patient-glass-card {
+    background: rgba(255, 255, 255, 0.95);
+  }
+}
+
+.surgicare-patient-glass-card {
+  @apply rounded-2xl border border-rs-border/60 bg-white text-rs-text-primary shadow-sm;
+}
+
+.surgicare-patient-card {
+  @apply rounded-2xl border border-rs-border/60 bg-white text-rs-text-primary shadow-sm;
+}
+
+.surgicare-patient-glossy-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.surgicare-patient-glossy-shine::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.35) 0%,
+    rgba(255, 255, 255, 0) 50%
+  );
+  border-radius: inherit;
+}
+
+/* Card identitas — gradien hijau Surgicare, latar putih dominan */
+.surgicare-patient-identity-gradient-card {
+  position: relative;
+  overflow: hidden;
+  border-color: rgba(16, 185, 129, 0.2);
+  background-color: #ffffff;
+  background-image: linear-gradient(
+    148deg,
+    #ffffff 0%,
+    #ffffff 42%,
+    #fafffe 58%,
+    #ecfdf5 74%,
+    rgba(209, 250, 229, 0.65) 88%,
+    rgba(167, 243, 208, 0.4) 100%
+  );
+  box-shadow:
+    0 1px 2px 0 rgba(15, 23, 42, 0.05),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+}
+
+.surgicare-patient-identity-gradient-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    radial-gradient(
+      ellipse 90% 70% at 100% 100%,
+      rgba(110, 231, 183, 0.22) 0%,
+      rgba(16, 185, 129, 0.08) 42%,
+      transparent 68%
+    ),
+    linear-gradient(
+      125deg,
+      rgba(255, 255, 255, 0.85) 0%,
+      rgba(255, 255, 255, 0.35) 38%,
+      transparent 62%
+    );
+}
+
+.surgicare-patient-identity-gradient-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(
+    160deg,
+    transparent 52%,
+    rgba(255, 255, 255, 0.45) 58%,
+    rgba(255, 255, 255, 0.12) 60%,
+    transparent 66%
+  );
+  opacity: 0.7;
+}
+
+/* SURGICARE admin — clinical workstation */
+.surgicare-admin .surgicare-surface:hover {
+  @apply shadow-sm translate-y-0;
+}
+
+.surgicare-admin .surgicare-glass-card {
+  background: #ffffff;
+  backdrop-filter: none;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+}
+
+.surgicare-admin .surgicare-guide-section-collapse,
+.ansafe-admin .ansafe-guide-section-collapse {
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s ease-out;
+}
+
+.surgicare-admin .surgicare-guide-section-collapse--open,
+.ansafe-admin .ansafe-guide-section-collapse--open {
+  grid-template-rows: 1fr;
+}
+
+.surgicare-admin .surgicare-guide-section-collapse__content,
+.ansafe-admin .ansafe-guide-section-collapse__content {
+  opacity: 0;
+  transform: translateY(-0.375rem);
+  transition:
+    opacity 0.24s ease-out,
+    transform 0.32s ease-out;
+}
+
+.surgicare-admin .surgicare-guide-section-collapse--open .surgicare-guide-section-collapse__content,
+.ansafe-admin .ansafe-guide-section-collapse--open .ansafe-guide-section-collapse__content {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.06s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .surgicare-admin .surgicare-guide-section-collapse,
+  .surgicare-admin .surgicare-guide-section-collapse__content,
+  .ansafe-admin .ansafe-guide-section-collapse,
+  .ansafe-admin .ansafe-guide-section-collapse__content {
+    transition: none;
+    transform: none;
+  }
+
+  .surgicare-admin .surgicare-guide-section-collapse:not(.surgicare-guide-section-collapse--open)
+    .surgicare-guide-section-collapse__content,
+  .ansafe-admin .ansafe-guide-section-collapse:not(.ansafe-guide-section-collapse--open)
+    .ansafe-guide-section-collapse__content {
+    opacity: 0;
+  }
+
+  .surgicare-admin .surgicare-guide-section-collapse--open .surgicare-guide-section-collapse__content,
+  .ansafe-admin .ansafe-guide-section-collapse--open .ansafe-guide-section-collapse__content {
+    opacity: 1;
+  }
+}
+
+.surgicare-admin .surgicare-stat-card-neutral {
+  @apply bg-white text-slate-800 border border-slate-200;
+}
+
+.surgicare-admin .surgicare-table-head {
+  background: #f8fafc;
+  backdrop-filter: none;
+}
+
+.surgicare-admin .surgicare-filter-input {
+  @apply bg-white border-slate-200 rounded-xl text-sm;
+}
+
+.surgicare-admin .surgicare-filter-input:focus {
+  @apply ring-2 ring-surgicare-brand-mid/40 border-surgicare-brand-mid outline-none;
+}
+
+.surgicare-admin input[type='search']::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.surgicare-admin .surgicare-dynamic-table {
+  @apply table-fixed w-full text-sm;
+}
+
+.surgicare-admin .surgicare-dynamic-table th,
+.surgicare-admin .surgicare-dynamic-table td {
+  @apply truncate max-w-0;
+}
+
+.surgicare-admin .surgicare-dynamic-table th.surgicare-table-th {
+  @apply px-3 py-2.5 text-left align-middle font-semibold;
+}
+
+.surgicare-admin .surgicare-dynamic-table td.surgicare-table-td {
+  @apply px-3 py-2.5 text-left align-middle;
+}
+
+.surgicare-admin .surgicare-dynamic-table th.surgicare-table-cell-fit,
+.surgicare-admin .surgicare-dynamic-table td.surgicare-table-cell-fit {
+  max-width: none;
+  overflow: visible;
+  white-space: nowrap;
+}
+
+.surgicare-admin .surgicare-dynamic-table col.surgicare-col-no {
+  width: 3rem;
+}
+
+.surgicare-admin .surgicare-dynamic-table col.surgicare-col-name {
+  width: 12%;
+}
+
+.surgicare-admin .surgicare-dynamic-table col.surgicare-col-rm {
+  width: 5rem;
+}
+
+.surgicare-admin .surgicare-dynamic-table col.surgicare-col-room-bed {
+  width: 7.5rem;
+}
+
+.surgicare-admin .surgicare-dynamic-table col.surgicare-col-age {
+  width: 3.75rem;
+}
+
+.surgicare-admin .surgicare-dynamic-table col.surgicare-col-diagnosis {
+  width: 10%;
+}
+
+.surgicare-admin .surgicare-dynamic-table col.surgicare-col-procedure {
+  width: 10%;
+}
+
+.surgicare-admin .surgicare-dynamic-table col.surgicare-col-care-phase {
+  width: 6.5rem;
+}
+
+.surgicare-admin .surgicare-dynamic-table col.surgicare-col-status {
+  width: 7rem;
+}
+
+.surgicare-admin .surgicare-dynamic-table col.surgicare-col-guide {
+  width: 7.5rem;
+}
+
+.surgicare-admin .surgicare-staff-dashboard-table .surgicare-dynamic-table col.surgicare-col-no {
+  width: 2.25rem;
+}
+
+.surgicare-admin .surgicare-staff-dashboard-table .surgicare-dynamic-table {
+  @apply table-auto w-full;
+}
+
+.surgicare-admin .surgicare-staff-dashboard-table .surgicare-dynamic-table th,
+.surgicare-admin .surgicare-staff-dashboard-table .surgicare-dynamic-table td {
+  max-width: none;
+  overflow: visible;
+  white-space: normal;
+  text-overflow: clip;
+}
+
+.surgicare-admin .surgicare-staff-dashboard-table .surgicare-dynamic-table col.surgicare-col-procedure,
+.surgicare-admin .surgicare-staff-dashboard-table .surgicare-dynamic-table col.surgicare-col-care-phase {
+  width: 9rem;
+}
+
+.surgicare-admin .surgicare-staff-dashboard-table .surgicare-dynamic-table col.surgicare-col-name {
+  width: 8.5rem;
+}
+
+.surgicare-admin .surgicare-staff-dashboard-table .surgicare-dynamic-table col.surgicare-col-rm {
+  width: 5.5rem;
+}
+
+.surgicare-admin .surgicare-staff-dashboard-table .surgicare-dynamic-table col.surgicare-col-room-bed {
+  width: 7.5rem;
+}
+
+.surgicare-admin .surgicare-staff-dashboard-table .surgicare-dynamic-table col.surgicare-col-status {
+  width: 7.5rem;
+}
+
+.surgicare-admin .surgicare-staff-dashboard-table .surgicare-dynamic-table th:first-child,
+.surgicare-admin .surgicare-staff-dashboard-table .surgicare-dynamic-table td:first-child {
+  @apply px-2 text-center;
+}
+
+.surgicare-admin .surgicare-staff-dashboard-table .surgicare-dynamic-table th.surgicare-dashboard-balanced-col,
+.surgicare-admin .surgicare-staff-dashboard-table .surgicare-dynamic-table td.surgicare-dashboard-balanced-col {
+  max-width: none;
+  overflow: visible;
+  white-space: normal;
+  word-break: break-word;
+  vertical-align: top;
+}
+
+.surgicare-admin .surgicare-dynamic-table tbody tr {
+  @apply border-b border-slate-200;
+}
+
+.surgicare-admin .surgicare-dynamic-table tbody tr:last-child {
+  @apply border-b-0;
+}
+
+.surgicare-admin .surgicare-btn-primary {
+  @apply bg-surgicare-brand-mid text-white shadow-sm transition-colors duration-200;
+}
+
+.surgicare-admin .surgicare-btn-primary:hover {
+  @apply bg-surgicare-brand-dark;
+  transform: none;
+  box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+}
+
+.surgicare-patient-canvas {
+  @apply min-h-screen font-surgicare text-rs-text-primary bg-surgicare-admin-canvas;
+}
+
+.surgicare-patient-canvas > *:not(.clinical-patient-portal-ambient) {
+  position: relative;
+}
+
+.surgicare-patient-header {
+  @apply sticky top-0 z-30 px-4 sm:px-6 lg:px-8 pt-3 md:pt-4;
+}
+
+.surgicare-patient-header-card {
+  @apply rounded-xl border border-surgicare-brand-mid/40 bg-gradient-to-br from-surgicare-brand to-surgicare-brand-dark text-white shadow-sm px-4 py-3 transition-shadow duration-200 ease-out md:px-5 md:py-3.5;
+}
+
+.surgicare-patient-header-card--scrolled {
+  @apply shadow-md;
+}
+
+.surgicare-patient-header-tagline {
+  @apply text-white/75;
+}
+
+.surgicare-patient-header-card [aria-label='Pemilih aplikasi'] {
+  @apply text-white hover:text-white/90;
+}
+
+.surgicare-patient-header-card [aria-label='Pemilih aplikasi'] span[aria-hidden='true'] {
+  @apply border-white/30 bg-white/15 text-white sm:border-0 sm:bg-transparent;
+}
+
+.surgicare-patient-header-card [aria-label='Buka profil']:hover {
+  @apply bg-white/10;
+}
+
+.surgicare-patient-header-card [aria-label='Buka profil'] .surgicare-patient-header-profile-name {
+  @apply text-white;
+}
+
+.surgicare-patient-header-card [aria-label='Buka profil'] .surgicare-patient-header-profile-role {
+  @apply text-white/75;
+}
+
+.surgicare-patient-header-brand {
+  @apply text-white;
+}
+
+.surgicare-patient-pill-nav {
+  @apply inline-flex flex-wrap items-center gap-1 rounded-full border border-surgicare-brand-pale/80 bg-surgicare-brand-pale/30 p-1;
+}
+
+.surgicare-patient-pill-nav-item {
+  @apply rounded-full px-3 py-1.5 text-xs font-semibold text-rs-text-primary/80 transition-colors;
+}
+
+.surgicare-patient-pill-nav-item:hover:not([aria-disabled='true']) {
+  @apply bg-white/80 text-surgicare-brand-dark;
+}
+
+.surgicare-patient-pill-nav-item-active {
+  @apply bg-surgicare-brand-dark text-white shadow-sm;
+}
+
+.surgicare-patient-pill-nav-item-locked {
+  @apply cursor-not-allowed opacity-50;
+}
+
+.surgicare-patient-rail-status {
+  @apply rounded-2xl border border-rs-border/60 bg-white p-4 shadow-sm;
+}
+
+.surgicare-patient-glossy-btn-primary {
+  @apply text-white;
+  background: linear-gradient(135deg, #6ee7b7 0%, #10b981 100%);
+  box-shadow: 0 4px 14px 0 rgba(16, 185, 129, 0.35);
+  transition: all 0.2s ease-in-out;
+}
+
+.surgicare-patient-glossy-btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px 0 rgba(16, 185, 129, 0.45);
+}
+
+.surgicare-patient-btn-neutral {
+  @apply inline-flex items-center justify-center rounded-xl border border-rs-border/80 bg-white px-5 py-3 text-sm font-semibold text-rs-text-primary shadow-sm transition-colors;
+}
+
+.surgicare-patient-btn-neutral:hover:not(:disabled) {
+  @apply bg-rs-background;
+}
+
+.surgicare-patient-btn-neutral:disabled {
+  @apply opacity-60;
+}
+
+.surgicare-patient-nav-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
+}
+
+.surgicare-patient-disclaimer {
+  @apply rounded-2xl border border-rs-warning/60 bg-white text-sm text-rs-text-primary leading-relaxed shadow-sm;
+}
+
+.surgicare-quiz-progress-float {
+  max-height: calc(100vh - 6rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+}
+
+.surgicare-patient-edu-copy {
+  @apply text-base text-rs-text-primary/80 leading-relaxed;
+}
+
+.surgicare-readiness-stepper {
+  @apply m-0 list-none p-0;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.surgicare-readiness-stepper__item {
+  @apply grid gap-x-4;
+  grid-template-columns: 2.5rem auto;
+}
+
+.surgicare-readiness-stepper__item:last-child .surgicare-readiness-stepper__content {
+  @apply pb-0;
+}
+
+.surgicare-readiness-stepper__rail {
+  @apply relative flex justify-center;
+}
+
+.surgicare-readiness-stepper__rail::after {
+  content: '';
+  @apply absolute bottom-0 top-8 w-px bg-rs-border;
+  left: 1.25rem;
+  margin-left: -0.5px;
+}
+
+.surgicare-readiness-stepper__item:last-child .surgicare-readiness-stepper__rail::after {
+  @apply hidden;
+}
+
+.surgicare-readiness-stepper__marker {
+  @apply relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full ring-4 ring-white;
+}
+
+.surgicare-readiness-stepper__marker--complete {
+  @apply bg-rs-success shadow-[0_0_0_1px] shadow-rs-border;
+}
+
+.surgicare-readiness-stepper__marker--active {
+  @apply bg-surgicare-brand-mid shadow-[0_0_0_1px] shadow-rs-border;
+}
+
+.surgicare-readiness-stepper__marker--pending {
+  @apply border-2 border-rs-border bg-white;
+}
+
+.surgicare-readiness-stepper__marker--locked {
+  @apply border-2 border-rs-border/50 bg-rs-background;
+}
+
+.surgicare-readiness-stepper__content {
+  @apply min-w-0 pb-8 pt-0.5;
+}
+
+.surgicare-journey-progress-nav-section {
+  @apply pb-2;
+}
+
+.surgicare-journey-progress-nav {
+  @apply w-full py-2;
+}
+
+.surgicare-journey-progress-nav__list {
+  @apply m-0 flex list-none items-start p-0;
+}
+
+.surgicare-journey-progress-nav__item {
+  @apply relative min-w-0 flex-1;
+}
+
+.surgicare-journey-progress-nav__item:not(:last-child)::after {
+  content: '';
+  @apply absolute h-0.5 bg-rs-border;
+  top: 11px;
+  left: calc(50% + 12px);
+  right: calc(-50% + 12px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.surgicare-journey-progress-nav__item--connector-filled:not(:last-child)::after {
+  @apply bg-rs-success;
+}
+
+.surgicare-journey-progress-nav__step {
+  @apply relative z-10 mx-auto flex w-full max-w-[9rem] flex-col items-center gap-2 px-1 text-center;
+}
+
+.surgicare-journey-progress-nav__step--link {
+  @apply relative z-20 w-full cursor-pointer rounded-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-surgicare-brand-mid/40;
+}
+
+.surgicare-journey-progress-nav__step--link.surgicare-journey-progress-nav__step--complete {
+  @apply focus-visible:ring-rs-success/30;
+}
+
+.surgicare-journey-progress-nav__marker {
+  @apply relative flex h-6 w-6 shrink-0 items-center justify-center rounded-full;
+}
+
+.surgicare-journey-progress-nav__marker-dot {
+  @apply h-1.5 w-1.5 shrink-0 rounded-full bg-white;
+}
+
+.surgicare-journey-progress-nav__item--complete .surgicare-journey-progress-nav__marker {
+  @apply bg-rs-success;
+}
+
+.surgicare-journey-progress-nav__item--active .surgicare-journey-progress-nav__marker {
+  @apply bg-surgicare-brand-mid ring-4 ring-surgicare-brand-mid/25;
+}
+
+.surgicare-journey-progress-nav__item--pending .surgicare-journey-progress-nav__marker {
+  @apply border border-rs-border/80 bg-rs-background;
+}
+
+.surgicare-journey-progress-nav__item--pending .surgicare-journey-progress-nav__marker-dot {
+  @apply bg-rs-text-primary/25;
+}
+
+.surgicare-journey-progress-nav__item--locked .surgicare-journey-progress-nav__marker {
+  @apply border border-rs-border/50 bg-white;
+}
+
+.surgicare-journey-progress-nav__item--locked .surgicare-journey-progress-nav__marker-dot {
+  @apply bg-rs-text-primary/20;
+}
+
+.surgicare-journey-progress-nav__label {
+  @apply line-clamp-2 text-xs font-semibold leading-tight text-rs-text-primary;
+}
+
+.surgicare-journey-progress-nav__item--locked .surgicare-journey-progress-nav__label,
+.surgicare-journey-progress-nav__item--pending .surgicare-journey-progress-nav__label {
+  @apply text-rs-text-primary/45;
+}
+
+.surgicare-welcome-toast-container.swal2-container,
+.surgicare-patient-toast-container.swal2-container,
+.ansafe-patient-toast-container.swal2-container {
+  position: fixed !important;
+  top: 1rem;
+  right: 1rem;
+  bottom: auto;
+  left: auto;
+  z-index: 1060;
+  align-items: flex-start !important;
+  justify-content: flex-end !important;
+  padding: 0;
+  width: auto;
+  pointer-events: none;
+}
+
+@media (min-width: 1024px) {
+  .surgicare-welcome-toast-container.swal2-container,
+  .surgicare-patient-toast-container.swal2-container,
+  .ansafe-patient-toast-container.swal2-container {
+    top: 2rem;
+    right: 2rem;
+  }
+}
+
+body.ansafe-patient-canvas .swal2-container.swal2-top-end:not(.ansafe-patient-toast-container) {
+  align-items: flex-start !important;
+  justify-content: flex-end !important;
+  padding-top: 5.5rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 1024px) {
+  body.ansafe-patient-canvas .swal2-container.swal2-top-end:not(.ansafe-patient-toast-container) {
+    padding-right: 2rem;
+  }
+}
+
+body.surgicare-patient-canvas .swal2-container.swal2-top-end:not(.surgicare-welcome-toast-container):not(.surgicare-patient-toast-container) {
+  align-items: flex-start !important;
+  justify-content: flex-end !important;
+  padding-top: 5.5rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 1024px) {
+  body.surgicare-patient-canvas .swal2-container.swal2-top-end:not(.surgicare-welcome-toast-container):not(.surgicare-patient-toast-container) {
+    padding-right: 2rem;
+  }
+}
+
+.surgicare-welcome-toast-container .swal2-popup {
+  @apply text-left;
+  pointer-events: auto;
+  margin: 0 !important;
+  max-width: min(22rem, calc(100vw - 2rem));
+  transform-origin: center right;
+}
+
+.surgicare-welcome-toast-container .swal2-confirm {
+  @apply bg-surgicare-brand-mid text-white text-sm font-semibold;
+}
+
+.surgicare-welcome-toast-container .swal2-html-container {
+  @apply text-sm text-rs-text-primary/80;
+}
+
+@keyframes surgicareWelcomeSlideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes surgicareWelcomeSlideOut {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+.surgicare-welcome-toast-container .swal2-popup.surgicare-welcome-popup--hidden {
+  animation: none;
+  opacity: 0;
+}
+
+.surgicare-welcome-toast-container .swal2-popup.surgicare-welcome-popup:not(.surgicare-welcome-popup--hidden):not(.surgicare-welcome-popup--out) {
+  animation: surgicareWelcomeSlideIn 0.35s ease-out both;
+}
+
+.surgicare-welcome-toast-container .swal2-popup.surgicare-welcome-popup--out {
+  animation: surgicareWelcomeSlideOut 0.28s ease-in both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .surgicare-welcome-toast-container .swal2-popup.surgicare-welcome-popup:not(.surgicare-welcome-popup--hidden),
+  .surgicare-welcome-toast-container .swal2-popup.surgicare-welcome-popup--out {
+    animation: none;
+  }
+
+  .surgicare-welcome-toast-container .swal2-popup.surgicare-welcome-popup--hidden {
+    opacity: 1;
+  }
+
+  .surgicare-patient-glossy-btn-primary:hover {
+    transform: none;
+  }
+}
+
+/* Registry readable tables — daftar pasien / perawat only (.registry-readable-table on table-shell) */
+
+.mdp-admin .registry-readable-table .mdp-dynamic-table,
+.ansafe-admin .registry-readable-table .ansafe-dynamic-table,
+.angsmart-admin .registry-readable-table .angsmart-dynamic-table,
+.surgicare-admin .registry-readable-table .surgicare-dynamic-table {
+  @apply table-auto;
+}
+
+.mdp-admin .registry-readable-table .mdp-dynamic-table th,
+.mdp-admin .registry-readable-table .mdp-dynamic-table td,
+.ansafe-admin .registry-readable-table .ansafe-dynamic-table th,
+.ansafe-admin .registry-readable-table .ansafe-dynamic-table td,
+.angsmart-admin .registry-readable-table .angsmart-dynamic-table th,
+.angsmart-admin .registry-readable-table .angsmart-dynamic-table td,
+.surgicare-admin .registry-readable-table .surgicare-dynamic-table th,
+.surgicare-admin .registry-readable-table .surgicare-dynamic-table td {
+  max-width: none;
+  overflow: visible;
+  white-space: normal;
+  text-overflow: clip;
+}
+
+.mdp-admin .registry-readable-table .mdp-dynamic-table th.mdp-table-cell-fit,
+.mdp-admin .registry-readable-table .mdp-dynamic-table td.mdp-table-cell-fit,
+.mdp-admin .registry-readable-table .mdp-dynamic-table th.mdp-table-col-compact,
+.mdp-admin .registry-readable-table .mdp-dynamic-table td.mdp-table-col-compact,
+.ansafe-admin .registry-readable-table .ansafe-dynamic-table th.ansafe-table-cell-fit,
+.ansafe-admin .registry-readable-table .ansafe-dynamic-table td.ansafe-table-cell-fit,
+.ansafe-admin .registry-readable-table .ansafe-dynamic-table th.ansafe-table-col-compact,
+.ansafe-admin .registry-readable-table .ansafe-dynamic-table td.ansafe-table-col-compact,
+.angsmart-admin .registry-readable-table .angsmart-dynamic-table th.angsmart-table-cell-fit,
+.angsmart-admin .registry-readable-table .angsmart-dynamic-table td.angsmart-table-cell-fit,
+.angsmart-admin .registry-readable-table .angsmart-dynamic-table th.angsmart-table-col-compact,
+.angsmart-admin .registry-readable-table .angsmart-dynamic-table td.angsmart-table-col-compact,
+.surgicare-admin .registry-readable-table .surgicare-dynamic-table th.surgicare-table-cell-fit,
+.surgicare-admin .registry-readable-table .surgicare-dynamic-table td.surgicare-table-cell-fit {
+  white-space: nowrap;
+}
+
+.mdp-admin .registry-readable-table .mdp-dynamic-table col.mdp-col-name {
+  width: 14rem;
+}
+
+.mdp-admin .registry-readable-table .mdp-dynamic-table col.mdp-col-rm {
+  width: 6.5rem;
+}
+
+.mdp-admin .registry-readable-table .mdp-dynamic-table col.mdp-col-room-bed {
+  width: 9rem;
+}
+
+.mdp-admin .registry-readable-table .mdp-dynamic-table col.mdp-col-diagnosis,
+.mdp-admin .registry-readable-table .mdp-dynamic-table col.mdp-col-procedure,
+.mdp-admin .registry-readable-table .mdp-dynamic-table col.mdp-col-procedure-history {
+  width: 12rem;
+}
+
+.mdp-admin .registry-readable-table .mdp-dynamic-table col.mdp-col-care-status {
+  width: 8.5rem;
+}
+
+.mdp-admin .registry-readable-table .mdp-dynamic-table col.mdp-col-status-modul {
+  width: 18rem;
+}
+
+.mdp-admin .registry-readable-table .mdp-dynamic-table col.mdp-col-period {
+  width: 8rem;
+}
+
+.mdp-admin .registry-readable-table .mdp-dynamic-table col.mdp-col-episode-status {
+  width: 9rem;
+}
+
+.mdp-admin .registry-history-table .mdp-dynamic-table col.mdp-col-action-history {
+  width: 5.5rem;
+}
+
+.mdp-admin .mdp-password-attention-table .mdp-dynamic-table {
+  table-layout: fixed;
+}
+
+.mdp-admin .mdp-password-attention-table .mdp-dynamic-table col.mdp-col-password-status {
+  width: 6.75rem;
+}
+
+@media (max-width: 767px) {
+  .mdp-admin .mdp-password-attention-table .mdp-dynamic-table col.mdp-col-password-status {
+    width: 4.75rem;
+  }
+
+  .mdp-admin .mdp-password-attention-table .mdp-dynamic-table col.mdp-col-name {
+    width: auto;
+  }
+}
+
+.ansafe-admin .registry-readable-table .ansafe-dynamic-table col.ansafe-col-name {
+  width: 14rem;
+}
+
+.ansafe-admin .registry-readable-table .ansafe-dynamic-table col.ansafe-col-room-bed {
+  width: 9rem;
+}
+
+.ansafe-admin .registry-readable-table .ansafe-dynamic-table col.ansafe-col-diagnosis {
+  width: 13rem;
+}
+
+.ansafe-admin .registry-readable-table .ansafe-dynamic-table col.ansafe-col-risk {
+  width: 9rem;
+}
+
+.ansafe-admin .registry-readable-table .ansafe-dynamic-table col.ansafe-col-last-assessment {
+  width: 10rem;
+}
+
+.ansafe-admin .registry-readable-table .ansafe-dynamic-table col.ansafe-col-education-video {
+  width: 7.5rem;
+}
+
+.angsmart-admin .registry-readable-table .angsmart-dynamic-table col.angsmart-col-name {
+  width: 14rem;
+}
+
+.angsmart-admin .registry-readable-table .angsmart-dynamic-table col.angsmart-col-room-bed {
+  width: 9rem;
+}
+
+.angsmart-admin .registry-readable-table .angsmart-dynamic-table col.angsmart-col-diagnosis {
+  width: 13rem;
+}
+
+.angsmart-admin .registry-readable-table .angsmart-dynamic-table col.angsmart-col-care-phase,
+.angsmart-admin .registry-readable-table .angsmart-dynamic-table col.angsmart-col-care-status,
+.angsmart-admin .registry-readable-table .angsmart-dynamic-table col.angsmart-col-fall-risk {
+  width: 9.5rem;
+}
+
+.surgicare-admin .registry-readable-table .surgicare-dynamic-table col.surgicare-col-name {
+  width: 14rem;
+}
+
+.surgicare-admin .registry-readable-table .surgicare-dynamic-table col.surgicare-col-room-bed {
+  width: 9rem;
+}
+
+.surgicare-admin .registry-readable-table .surgicare-dynamic-table col.surgicare-col-diagnosis,
+.surgicare-admin .registry-readable-table .surgicare-dynamic-table col.surgicare-col-procedure {
+  width: 12rem;
+}
+
+.surgicare-admin .registry-readable-table .surgicare-dynamic-table col.surgicare-col-care-phase,
+.surgicare-admin .registry-readable-table .surgicare-dynamic-table col.surgicare-col-status,
+.surgicare-admin .registry-readable-table .surgicare-dynamic-table col.surgicare-col-guide {
+  width: 9.5rem;
+}
+

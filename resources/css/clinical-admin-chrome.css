@@ -1,0 +1,370 @@
+/* Clinical admin chrome — branded sidebar & header (staff modules) */
+
+/* —— MDP Data Pasien (purple) —— */
+.mdp-admin:not(.mdp-nurse-admin) .clinical-admin-chrome {
+  color: #fff;
+  border-color: rgb(123 31 162 / 0.35);
+  background: linear-gradient(135deg, #ab47bc 0%, #7b1fa2 100%);
+}
+
+.mdp-admin:not(.mdp-nurse-admin) .mdp-sidebar {
+  color: #fff;
+  border-color: rgb(123 31 162 / 0.35);
+  background: linear-gradient(180deg, #ab47bc 0%, #7b1fa2 100%);
+  box-shadow: 0 4px 14px rgb(123 31 162 / 0.25);
+}
+
+.mdp-admin:not(.mdp-nurse-admin) .mdp-sidebar .clinical-sidebar-chrome {
+  border-color: rgb(255 255 255 / 0.15);
+}
+
+.mdp-admin:not(.mdp-nurse-admin) .mdp-sidebar nav a:not(.mdp-nav-active):not(.clinical-sidebar-nav-launcher) {
+  color: rgb(255 255 255 / 0.88);
+}
+
+.mdp-admin:not(.mdp-nurse-admin) .mdp-sidebar nav a:not(.mdp-nav-active):not(.clinical-sidebar-nav-launcher):hover {
+  background: rgb(255 255 255 / 0.12);
+  color: #fff;
+}
+
+.mdp-admin:not(.mdp-nurse-admin) .mdp-sidebar nav a:not(.mdp-nav-active):not(.clinical-sidebar-nav-launcher) svg {
+  color: rgb(255 255 255 / 0.75);
+}
+
+.mdp-admin:not(.mdp-nurse-admin) .mdp-sidebar .clinical-sidebar-nav-launcher {
+  color: rgb(255 255 255 / 0.92);
+}
+
+.mdp-admin:not(.mdp-nurse-admin) .mdp-sidebar .clinical-sidebar-nav-launcher svg {
+  color: rgb(255 255 255 / 0.85);
+}
+
+.mdp-admin:not(.mdp-nurse-admin) .mdp-sidebar .mdp-nav-active {
+  background: #fff;
+  color: #7b1fa2 !important;
+  border-left-color: transparent;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.12);
+}
+
+.mdp-admin:not(.mdp-nurse-admin) .mdp-sidebar .mdp-nav-active svg,
+.mdp-admin:not(.mdp-nurse-admin) .mdp-sidebar .mdp-nav-active span {
+  color: #7b1fa2 !important;
+}
+
+.mdp-admin:not(.mdp-nurse-admin) .mdp-sidebar .clinical-sidebar-badge {
+  background: #fff;
+  color: #7b1fa2;
+}
+
+/* —— MDP Manajemen Perawat (dark grey) —— */
+.mdp-admin.mdp-nurse-admin .clinical-admin-chrome {
+  color: #fff;
+  border-color: rgb(63 63 70 / 0.45);
+  background: linear-gradient(135deg, #71717a 0%, #3f3f46 100%);
+}
+
+.mdp-admin.mdp-nurse-admin .mdp-sidebar {
+  color: #fff;
+  border-color: rgb(63 63 70 / 0.45);
+  background: linear-gradient(180deg, #71717a 0%, #3f3f46 100%);
+  box-shadow: 0 4px 14px rgb(24 24 27 / 0.22);
+}
+
+.mdp-admin.mdp-nurse-admin .mdp-sidebar .clinical-sidebar-chrome {
+  border-color: rgb(255 255 255 / 0.15);
+}
+
+.mdp-admin.mdp-nurse-admin .mdp-sidebar nav a:not(.mdp-nav-active):not(.clinical-sidebar-nav-launcher) {
+  color: rgb(255 255 255 / 0.88);
+}
+
+.mdp-admin.mdp-nurse-admin .mdp-sidebar nav a:not(.mdp-nav-active):not(.clinical-sidebar-nav-launcher):hover {
+  background: rgb(255 255 255 / 0.12);
+  color: #fff;
+}
+
+.mdp-admin.mdp-nurse-admin .mdp-sidebar nav a:not(.mdp-nav-active):not(.clinical-sidebar-nav-launcher) svg {
+  color: rgb(255 255 255 / 0.75);
+}
+
+.mdp-admin.mdp-nurse-admin .mdp-sidebar .clinical-sidebar-nav-launcher {
+  color: rgb(255 255 255 / 0.92);
+}
+
+.mdp-admin.mdp-nurse-admin .mdp-sidebar .mdp-nav-active {
+  background: #fff;
+  color: #3f3f46 !important;
+  border-left-color: transparent;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.12);
+}
+
+.mdp-admin.mdp-nurse-admin .mdp-sidebar .mdp-nav-active svg,
+.mdp-admin.mdp-nurse-admin .mdp-sidebar .mdp-nav-active span {
+  color: #3f3f46 !important;
+}
+
+.mdp-admin.mdp-nurse-admin .mdp-sidebar .clinical-sidebar-badge {
+  background: #fff;
+  color: #3f3f46;
+}
+
+/* —— ANSafe —— */
+.ansafe-admin .clinical-admin-chrome {
+  color: #fff;
+  border-color: rgb(230 81 0 / 0.35);
+  background: linear-gradient(135deg, #ff9800 0%, #e65100 100%);
+}
+
+.ansafe-admin .ansafe-sidebar {
+  color: #fff;
+  border-color: rgb(230 81 0 / 0.35);
+  background: linear-gradient(180deg, #ff9800 0%, #e65100 100%);
+  box-shadow: 0 4px 14px rgb(230 81 0 / 0.22);
+}
+
+.ansafe-admin .ansafe-sidebar .clinical-sidebar-chrome {
+  border-color: rgb(255 255 255 / 0.15);
+}
+
+.ansafe-admin .ansafe-sidebar nav a:not(.ansafe-nav-active):not(.clinical-sidebar-nav-launcher) {
+  color: rgb(255 255 255 / 0.88);
+}
+
+.ansafe-admin .ansafe-sidebar nav a:not(.ansafe-nav-active):not(.clinical-sidebar-nav-launcher):hover {
+  background: rgb(255 255 255 / 0.12);
+  color: #fff;
+}
+
+.ansafe-admin .ansafe-sidebar nav a:not(.ansafe-nav-active):not(.clinical-sidebar-nav-launcher) svg {
+  color: rgb(255 255 255 / 0.75);
+}
+
+.ansafe-admin .ansafe-sidebar .clinical-sidebar-nav-launcher {
+  color: rgb(255 255 255 / 0.92);
+}
+
+.ansafe-admin .ansafe-sidebar .ansafe-nav-active {
+  background: #fff;
+  color: #e65100 !important;
+  border-left-color: transparent;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.12);
+}
+
+.ansafe-admin .ansafe-sidebar .ansafe-nav-active svg,
+.ansafe-admin .ansafe-sidebar .ansafe-nav-active span {
+  color: #e65100 !important;
+}
+
+/* —— Angsmart —— */
+.angsmart-admin .clinical-admin-chrome {
+  color: #fff;
+  border-color: rgb(2 136 209 / 0.35);
+  background: linear-gradient(135deg, #4fc3f7 0%, #0288d1 100%);
+}
+
+.angsmart-admin .angsmart-sidebar {
+  color: #fff;
+  border-color: rgb(2 136 209 / 0.35);
+  background: linear-gradient(180deg, #4fc3f7 0%, #0288d1 100%);
+  box-shadow: 0 4px 14px rgb(2 136 209 / 0.22);
+}
+
+.angsmart-admin .angsmart-sidebar .clinical-sidebar-chrome {
+  border-color: rgb(255 255 255 / 0.15);
+}
+
+.angsmart-admin .angsmart-sidebar nav a:not(.angsmart-nav-active):not(.clinical-sidebar-nav-launcher) {
+  color: rgb(255 255 255 / 0.88);
+}
+
+.angsmart-admin .angsmart-sidebar nav a:not(.angsmart-nav-active):not(.clinical-sidebar-nav-launcher):hover {
+  background: rgb(255 255 255 / 0.12);
+  color: #fff;
+}
+
+.angsmart-admin .angsmart-sidebar nav a:not(.angsmart-nav-active):not(.clinical-sidebar-nav-launcher) svg {
+  color: rgb(255 255 255 / 0.75);
+}
+
+.angsmart-admin .angsmart-sidebar .clinical-sidebar-nav-launcher {
+  color: rgb(255 255 255 / 0.92);
+}
+
+.angsmart-admin .angsmart-sidebar .angsmart-nav-active {
+  background: #fff;
+  color: #0288d1 !important;
+  border-left-color: transparent;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.12);
+}
+
+.angsmart-admin .angsmart-sidebar .angsmart-nav-active svg,
+.angsmart-admin .angsmart-sidebar .angsmart-nav-active span {
+  color: #0288d1 !important;
+}
+
+/* —— Surgicare —— */
+.surgicare-admin .clinical-admin-chrome {
+  color: #fff;
+  border-color: rgb(4 120 87 / 0.35);
+  background: linear-gradient(135deg, #10b981 0%, #047857 100%);
+}
+
+.surgicare-admin .surgicare-sidebar {
+  color: #fff;
+  border-color: rgb(4 120 87 / 0.35);
+  background: linear-gradient(180deg, #10b981 0%, #047857 100%);
+  box-shadow: 0 4px 14px rgb(4 120 87 / 0.28);
+}
+
+.surgicare-admin .surgicare-sidebar .clinical-sidebar-chrome {
+  border-color: rgb(255 255 255 / 0.15);
+}
+
+.surgicare-admin .surgicare-sidebar nav a:not(.surgicare-nav-active):not(.clinical-sidebar-nav-launcher) {
+  color: rgb(255 255 255 / 0.88);
+}
+
+.surgicare-admin .surgicare-sidebar nav a:not(.surgicare-nav-active):not(.clinical-sidebar-nav-launcher):hover {
+  background: rgb(255 255 255 / 0.12);
+  color: #fff;
+}
+
+.surgicare-admin .surgicare-sidebar nav a:not(.surgicare-nav-active):not(.clinical-sidebar-nav-launcher) svg {
+  color: rgb(255 255 255 / 0.75);
+}
+
+.surgicare-admin .surgicare-sidebar .clinical-sidebar-nav-launcher {
+  color: rgb(255 255 255 / 0.92);
+}
+
+.surgicare-admin .surgicare-sidebar .surgicare-nav-active {
+  background: #fff;
+  color: #047857 !important;
+  border-left-color: transparent;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.12);
+}
+
+.surgicare-admin .surgicare-sidebar .surgicare-nav-active svg,
+.surgicare-admin .surgicare-sidebar .surgicare-nav-active span {
+  color: #047857 !important;
+}
+
+/* Shared chrome utilities */
+.clinical-admin-chrome .clinical-chrome-menu-btn {
+  color: rgb(255 255 255 / 0.9);
+}
+
+.clinical-admin-chrome .clinical-chrome-menu-btn:hover {
+  background: rgb(255 255 255 / 0.12);
+  color: #fff;
+}
+
+.clinical-admin-chrome .clinical-chrome-menu-btn svg {
+  color: currentColor;
+}
+
+.clinical-admin-chrome .clinical-chrome-profile-trigger:hover {
+  background: rgb(255 255 255 / 0.12);
+}
+
+.clinical-sidebar-chrome-muted {
+  color: rgb(255 255 255 / 0.7);
+}
+
+.clinical-sidebar-chrome-title {
+  color: #fff;
+}
+
+.clinical-sidebar-icon-tile {
+  background: rgb(255 255 255 / 0.15);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.2);
+}
+
+/* Footer: Pemilih aplikasi & Keluar */
+.mdp-sidebar .clinical-sidebar-nav-launcher,
+.ansafe-sidebar .clinical-sidebar-nav-launcher,
+.angsmart-sidebar .clinical-sidebar-nav-launcher,
+.surgicare-sidebar .clinical-sidebar-nav-launcher {
+  background: rgb(255 255 255 / 0.16);
+  border: 1px solid rgb(255 255 255 / 0.32);
+  font-weight: 600;
+  color: #fff !important;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.14);
+}
+
+.mdp-admin .mdp-sidebar .clinical-sidebar-nav-launcher:hover,
+.ansafe-admin .ansafe-sidebar .clinical-sidebar-nav-launcher:hover,
+.angsmart-admin .angsmart-sidebar .clinical-sidebar-nav-launcher:hover,
+.surgicare-admin .surgicare-sidebar .clinical-sidebar-nav-launcher:hover {
+  background: #0564f5 !important;
+  border-color: #0449c4 !important;
+  color: #fff !important;
+}
+
+.mdp-admin .mdp-sidebar .clinical-sidebar-nav-launcher:hover svg,
+.ansafe-admin .ansafe-sidebar .clinical-sidebar-nav-launcher:hover svg,
+.angsmart-admin .angsmart-sidebar .clinical-sidebar-nav-launcher:hover svg,
+.surgicare-admin .surgicare-sidebar .clinical-sidebar-nav-launcher:hover svg {
+  color: #fff !important;
+}
+
+.mdp-sidebar .clinical-sidebar-nav-launcher svg,
+.ansafe-sidebar .clinical-sidebar-nav-launcher svg,
+.angsmart-sidebar .clinical-sidebar-nav-launcher svg,
+.surgicare-sidebar .clinical-sidebar-nav-launcher svg {
+  color: #fff !important;
+}
+
+.mdp-sidebar .clinical-sidebar-logout,
+.ansafe-sidebar .clinical-sidebar-logout,
+.angsmart-sidebar .clinical-sidebar-logout,
+.surgicare-sidebar .clinical-sidebar-logout {
+  background: rgb(255 255 255 / 0.16);
+  border: 1px solid rgb(255 255 255 / 0.32);
+  font-weight: 600;
+  color: #fff !important;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.14);
+}
+
+.mdp-admin .mdp-sidebar .clinical-sidebar-logout:hover,
+.ansafe-admin .ansafe-sidebar .clinical-sidebar-logout:hover,
+.angsmart-admin .angsmart-sidebar .clinical-sidebar-logout:hover,
+.surgicare-admin .surgicare-sidebar .clinical-sidebar-logout:hover {
+  background: #ea4758 !important;
+  border-color: #c73545 !important;
+  color: #fff !important;
+}
+
+.mdp-admin .mdp-sidebar .clinical-sidebar-logout:hover svg,
+.ansafe-admin .ansafe-sidebar .clinical-sidebar-logout:hover svg,
+.angsmart-admin .angsmart-sidebar .clinical-sidebar-logout:hover svg,
+.surgicare-admin .surgicare-sidebar .clinical-sidebar-logout:hover svg {
+  color: #fff !important;
+}
+
+.mdp-sidebar .clinical-sidebar-logout svg,
+.ansafe-sidebar .clinical-sidebar-logout svg,
+.angsmart-sidebar .clinical-sidebar-logout svg,
+.surgicare-sidebar .clinical-sidebar-logout svg {
+  color: #fff !important;
+}
+
+.clinical-live-datetime-chrome {
+  background: rgb(255 255 255 / 0.12);
+  border-color: rgb(255 255 255 / 0.22);
+  color: #fff;
+}
+
+.clinical-live-datetime-chrome time {
+  color: #fff;
+}
+
+.clinical-live-datetime-chrome .clinical-live-datetime-chrome-muted {
+  color: rgb(255 255 255 / 0.75);
+}
+
+.clinical-live-datetime-chrome .clinical-live-datetime-chrome-pill {
+  background: rgb(255 255 255 / 0.18);
+  border-color: rgb(255 255 255 / 0.25);
+  color: #fff;
+}
